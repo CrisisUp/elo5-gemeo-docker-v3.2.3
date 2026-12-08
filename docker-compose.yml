@@ -1,7 +1,7 @@
 services:
   gemeo-elo5:
     build: .
-    image: elo5/gemeo-digital:3.2.2
+    image: elo5/gemeo-digital:3.2.3
     container_name: gemeo-elo5
     restart: unless-stopped
     ports:

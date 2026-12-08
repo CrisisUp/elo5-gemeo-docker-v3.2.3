@@ -1,4 +1,4 @@
-# Gêmeo Digital ELO5 — Docker (v3.2.2)
+# Gêmeo Digital ELO5 — Docker (v3.2.3)
 Gêmeo digital (HTML único, roda 100% no navegador) servido por nginx em container.
 
 ## Subir (Ubuntu Server 24.04)
@@ -11,6 +11,6 @@ Abrir: http://IP-DO-SERVIDOR:8080  · Guia rápido: /guia/ · Saúde: /healthz
 Atualizar versão: troque site/index.html, `git commit`, `docker compose up -d --build`.
 
 ## Plano B offline (apresentação sem internet)
-    bash scripts/backup-offline.sh        # no servidor, gera elo5-gemeo-3.2.2.tar.gz
-    docker load -i elo5-gemeo-3.2.2.tar.gz && docker run -d -p 8080:80 --restart unless-stopped elo5/gemeo-digital:3.2.2
+    bash scripts/backup-offline.sh        # no servidor, gera elo5-gemeo-3.2.3.tar.gz
+    docker load -i elo5-gemeo-3.2.3.tar.gz && docker run -d -p 8080:80 --restart unless-stopped elo5/gemeo-digital:3.2.3
 Login do site simulado: ver documentação do projeto (credenciais não ficam na página).
