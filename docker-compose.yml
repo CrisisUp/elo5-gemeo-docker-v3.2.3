@@ -1,0 +1,8 @@
+services:
+  gemeo-elo5:
+    build: .
+    image: elo5/gemeo-digital:3.2.0
+    container_name: gemeo-elo5
+    restart: unless-stopped
+    ports:
+      - "8080:80"
