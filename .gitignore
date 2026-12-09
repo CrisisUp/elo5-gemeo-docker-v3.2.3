@@ -20,4 +20,6 @@ offline-bundle/
 # Logs e arquivos temporários
 *.log
 *.tmp
-*.swp
+*.swp.vscode/
+
+.vscode/
