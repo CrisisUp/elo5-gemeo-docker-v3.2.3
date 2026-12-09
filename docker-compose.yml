@@ -5,4 +5,4 @@ services:
     container_name: gemeo-elo5
     restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8083:80"

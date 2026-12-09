@@ -1,116 +1,1747 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><title>Guia Gêmeo Digital</title>
-<style>
-/* VOICE trabalho/treinamento · IDEA trilha de metrô: estações numeradas, setas e selos sobre as telas reais
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+   <meta name="claude:viewport-fit-sides" content="cover">
+   <title>Guia Gêmeo Digital</title>
+   <style>
+      /* VOICE trabalho/treinamento · IDEA trilha de metrô: estações numeradas, setas e selos sobre as telas reais
    PICTURE mapa de conexões + trilha clicável · COLOUR marinho ELO5, turquesa e âmbar para setas · TYPE system sans
    LAYOUT trilho vertical à esquerda, telas largas com selos numerados */
-:root{--bg:#0a1226;--bg2:#101c3b;--pn:#13224a;--ln:#2a4a7a;--tx:#e6eefc;--mu:#9fb2d6;--ac:#19d3b0;--am:#ffb020;--er:#ff5d6c;color-scheme:dark}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f7fc;--bg2:#e8eef9;--pn:#fff;--ln:#c4d2ea;--tx:#10203f;--mu:#4a5f86;--ac:#0a8f78;--am:#b86e00;color-scheme:light}}
-:root[data-theme=light]{--bg:#f4f7fc;--bg2:#e8eef9;--pn:#fff;--ln:#c4d2ea;--tx:#10203f;--mu:#4a5f86;--ac:#0a8f78;--am:#b86e00;color-scheme:light}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-block:0 60px}
-.w{max-width:1180px;margin:0 auto}
-header.h{padding-block:calc(env(safe-area-inset-top,0px) + 28px) 8px}
-.kick{color:var(--ac);font-weight:700;letter-spacing:.04em;font-size:13px}
-h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 10px}
-.lead{max-width:70ch;color:var(--mu);font-size:17px;margin:0}
-.trail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:22px 0 8px}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border:1px solid var(--ln);border-radius:999px;background:var(--pn);color:var(--tx);text-decoration:none;font-size:14px}
-.pill:hover{border-color:var(--ac)}.pill i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#06201b;font-weight:800;font-size:13px}
-.pa{color:var(--am);font-weight:800}
-h2.sec{font-size:24px;margin:44px 0 12px;letter-spacing:-.01em}
-.panel{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}
-.scroll{overflow-x:auto}.dg{width:100%;min-width:640px;height:auto;display:block;color:var(--am)}
-.dg .nd rect{fill:#16305f;stroke:#4aa8ff;stroke-width:1.6}.dg .nd .fw{stroke:#ff8a5c}.dg .nd .aw{stroke:#ffb020}.dg .nd .sv{stroke:#19d3b0}.dg .nd .io{stroke:#b58cff}
-.dg text{fill:#e6eefc;font:600 14px system-ui,sans-serif;text-anchor:middle}.dg text.s{font:500 11.5px system-ui,sans-serif;fill:#a9bddf}
-.dg .ln path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-dasharray:6 5}.dg .t1,.dg .t2,.dg .t3{stroke:#19d3b0!important}
-:root[data-theme=light] .dg .nd rect{fill:#dfe9fb}:root[data-theme=light] .dg text{fill:#10203f}:root[data-theme=light] .dg text.s{fill:#4a5f86}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .dg .nd rect{fill:#dfe9fb}:root:not([data-theme=dark]) .dg text{fill:#10203f}:root:not([data-theme=dark]) .dg text.s{fill:#4a5f86}}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}.how div{background:var(--bg2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font-size:14.5px}.how b{color:var(--ac)}
-.st{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;margin-top:34px;scroll-margin-top:12px}
-.rail{position:relative}.rail::after{content:"";position:absolute;left:21px;top:46px;bottom:-34px;width:3px;background:repeating-linear-gradient(var(--ln) 0 8px,transparent 8px 14px)}
-.dot{position:sticky;top:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#06201b;font-weight:800;font-size:19px;box-shadow:0 0 0 5px var(--bg)}
-.stb h2{margin:2px 0 12px;font-size:27px;letter-spacing:-.01em;line-height:1.15}.ico{margin-right:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.cards>div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
-.cards h3,.do h3{margin:0 0 4px;font-size:13px;text-transform:none;color:var(--ac);letter-spacing:.02em}.cards p{margin:0}.c2{border-left:4px solid var(--am)!important}
-.do{margin-top:12px;background:var(--bg2);border:1px solid var(--ln);border-radius:12px;padding:12px 16px}.do ol{margin:6px 0 0;padding-left:22px}.do li{margin:5px 0}
-code{background:#0003;border:1px solid var(--ln);border-radius:5px;padding:1px 6px;font:13.5px ui-monospace,Consolas,monospace;word-break:break-all}
-.warn{margin:10px 0 0;padding:8px 12px;border-left:4px solid var(--am);background:#ffb02014;border-radius:6px;font-size:14.5px}
-.figs{display:grid;gap:22px;margin-top:16px}.fig{margin:0}
-.shot{position:relative;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:#000}.shot img{display:block;width:100%;height:auto}
-.shot svg{position:absolute;inset:0;width:100%;height:100%}.hl{fill:#ffb02014;stroke:#ffb020;stroke-width:3}.hl.big{fill:none;stroke-dasharray:14 10;stroke-width:3}
-.ar{stroke:#ffb020;stroke-width:5;stroke-linecap:round}.ah{fill:#ffb020}
-.bd{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#ffb020;color:#1b1200;font-weight:800;font-size:14px;border:2px solid #fff;box-shadow:0 2px 8px #0009}
-.bd.s{position:static;transform:none;display:inline-grid;margin-right:9px;min-width:24px;height:24px;font-size:13px;flex:none;box-shadow:none;border-color:var(--bg)}
-figcaption{margin-top:8px}figcaption>b{font-size:15px}.lg{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 18px}.lg li{display:flex;align-items:center;font-size:14.5px}
-.next{margin:26px 0 0;color:var(--am);font-weight:700;font-size:14px}.next.end{color:var(--ac)}
-table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--ln)}th{color:var(--mu)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.chk li{margin:6px 0}.ok{color:var(--ac)}
-@media (max-width:640px){.st{grid-template-columns:30px minmax(0,1fr);gap:0 10px}.dot{width:30px;height:30px;font-size:14px;box-shadow:0 0 0 4px var(--bg)}.rail::after{left:13px;top:32px}.stb h2{font-size:22px}.bd{min-width:20px;height:20px;font-size:11px;border-width:1.5px}}
-</style></head><body><div class="w">
-<header class="h"><div class="kick">ELO5 SYSTEM · GÊMEO DIGITAL v3.1</div><h1>Guia rápido: a trilha completa em 14 estações</h1>
-<p class="lead">Siga as estações na ordem: cada uma diz <b>para que serve</b>, <b>como se liga ao resto</b> e o que <b>fazer</b> para demonstrar. Os selos amarelos numerados nas telas apontam cada parte.</p>
-<nav class="trail" aria-label="Trilha"><a class="pill" href="#e1"><i>1</i>Cidade</a><span class="pa">➜</span><a class="pill" href="#e2"><i>2</i>Prédio e andares</a><span class="pa">➜</span><a class="pill" href="#e3"><i>3</i>Andar e PCs</a><span class="pa">➜</span><a class="pill" href="#e4"><i>4</i>Área de trabalho do PC</a><span class="pa">➜</span><a class="pill" href="#e5"><i>5</i>Prompt de Comando</a><span class="pa">➜</span><a class="pill" href="#e6"><i>6</i>Site de logs (Croner)</a><span class="pa">➜</span><a class="pill" href="#e7"><i>7</i>Sala técnica e rack</a><span class="pa">➜</span><a class="pill" href="#e8"><i>8</i>FortiGate (firewall)</a><span class="pa">➜</span><a class="pill" href="#e9"><i>9</i>Switch Cisco (CLI)</a><span class="pa">➜</span><a class="pill" href="#e10"><i>10</i>Servidores: ESXi, AD e Debian</a><span class="pa">➜</span><a class="pill" href="#e11"><i>11</i>Ferramentas de rede</a><span class="pa">➜</span><a class="pill" href="#e12"><i>12</i>Laboratório (falhas e testes)</a><span class="pa">➜</span><a class="pill" href="#e13"><i>13</i>Nuvem AWS</a><span class="pa">➜</span><a class="pill" href="#e14"><i>14</i>Camada IoT / Logs</a></nav></header>
-<h2 class="sec">Como tudo se comunica</h2>
-<div class="panel scroll"><svg viewBox="0 0 920 430" class="dg" role="img" aria-label="Como os componentes se comunicam"><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-<g class="ln"><path d="M130 120H210" marker-end="url(#a2)"/><path d="M130 200H210" marker-end="url(#a2)"/><path d="M330 160H400" marker-end="url(#a2)"/><path d="M520 130C600 90 650 90 700 110" class="t1" marker-start="url(#a2)" marker-end="url(#a2)"/><path d="M520 190C600 240 700 260 780 300" class="t2" marker-start="url(#a2)" marker-end="url(#a2)"/><path d="M760 150V285" class="t3" marker-start="url(#a2)" marker-end="url(#a2)"/><path d="M460 190V280" marker-end="url(#a2)"/><path d="M335 340H255" marker-end="url(#a2)"/><path d="M130 380H255" marker-end="url(#a2)" /></g>
-<g class="nd"><rect x="20" y="90" width="110" height="60" rx="10"/><text x="75" y="115">PCs T.I</text><text x="75" y="133" class="s">VLAN 8</text>
-<rect x="20" y="170" width="110" height="60" rx="10"/><text x="75" y="195">PCs colab.</text><text x="75" y="213" class="s">VLAN 5</text>
-<rect x="210" y="125" width="120" height="70" rx="10"/><text x="270" y="155">Switch</text><text x="270" y="173" class="s">Cisco · VLANs</text>
-<rect x="400" y="110" width="120" height="100" rx="10" class="fw"/><text x="460" y="150">FortiGate</text><text x="460" y="168" class="s">Matriz · políticas</text>
-<rect x="700" y="80" width="160" height="70" rx="10" class="fw"/><text x="780" y="110">FortiGate</text><text x="780" y="128" class="s">Filial</text>
-<rect x="700" y="290" width="190" height="90" rx="10" class="aw"/><text x="795" y="322">Nuvem AWS</text><text x="795" y="341" class="s">VPC · DynamoDB</text><text x="795" y="358" class="s">usuários + logs</text>
-<rect x="335" y="285" width="250" height="110" rx="10" class="sv"/><text x="460" y="310">ESXi (servidores)</text><text x="460" y="332" class="s">AD: DNS · DHCP · arquivos</text><text x="460" y="350" class="s">Debian: site · API · MQTT</text><text x="460" y="368" class="s">(Mosquitto)</text>
-<rect x="20" y="340" width="110" height="80" rx="10" class="io"/><text x="75" y="365">ESP32 +</text><text x="75" y="383">sensores</text><text x="75" y="401" class="s">porta · rack</text>
-<rect x="140" y="345" width="115" height="50" rx="10" class="io"/><text x="197" y="368">Roteador</text><text x="197" y="384" class="s">IoT · VLAN 10</text></g>
-<g class="tl"><text x="610" y="78">VPN-Fillial</text><text x="700" y="250">Aws</text><text x="778" y="224">Aws-Filial</text><text x="268" y="70" class="s">todo PC passa pelo switch → FW</text><text x="470" y="250" class="s">HTTPS / MQTT 1883</text></g></svg>
-<div class="how"><div><b>Rede:</b> PC → switch (VLAN) → FortiGate (políticas) → túnel IPsec → Filial ou AWS (a AWS só é alcançada pelos túneis VPN, nunca direto pela Internet).</div><div><b>Servidores:</b> o AD dá DNS, DHCP e arquivos; o Debian roda o site, a API e o MQTT.</div><div><b>IoT:</b> ESP32 → roteador → MQTT → API → DynamoDB → site. A câmera é ilustrativa.</div><div><b>Triângulo VPN:</b> VPN-Fillial, Aws e Aws-Filial, os três ativos por padrão.</div></div></div>
-<section class="st" id="e1"><div class="rail"><span class="dot">1</span></div><div class="stb"><h2><span class="ico">🏙️</span>Cidade — a visão geral</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Painel de controle de tudo: mostra a Matriz, a Filial, a nuvem AWS e os túneis VPN que ligam os três lugares, ao vivo.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Os rótulos de túnel são o estado real do FortiGate de cada lado. Se um túnel cai em qualquer tela, ele muda aqui.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Passe o mouse num prédio: aparece IP da WAN, firewall e quantidade de PCs.</li><li>Clique num <b>túnel</b> (etiqueta tracejada) para ver as fases IKE e derrubar/subir.</li><li>Clique na <b>nuvem AWS</b> para abrir o console; clique num <b>prédio</b> para entrar nele.</li></ol></div><p class="warn">⚠️ Os três túneis começam ativos (triângulo completo). Para testar falha use <b>Laboratório ▸ Túneis VPN</b>.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/01_cidade.jpg" alt="Tela inicial"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="162.3" y="16.7" width="251.6" height="35.8" rx="6" class="hl"/><line x1="162.3" y1="28.0" x2="235.2" y2="31.8" class="ar"/><polygon class="ah" points="257.2,33.0 234.7,41.8 235.7,21.8"/><rect x="429.5" y="17.4" width="506.8" height="34.3" rx="6" class="hl"/><line x1="429.5" y1="28.0" x2="502.4" y2="29.9" class="ar"/><polygon class="ah" points="524.4,30.5 502.2,39.9 502.7,19.9"/><rect x="276.8" y="393.4" width="417.3" height="344.7" rx="6" class="hl"/><line x1="276.8" y1="393.4" x2="333.1" y2="439.9" class="ar"/><polygon class="ah" points="350.1,453.9 326.7,447.6 339.5,432.2"/><rect x="955.6" y="440.4" width="378.4" height="300.3" rx="6" class="hl"/><line x1="955.6" y1="440.4" x2="1012.8" y2="485.8" class="ar"/><polygon class="ah" points="1030.0,499.5 1006.5,493.7 1019.0,478.0"/><rect x="1273.8" y="256.6" width="192.6" height="101.6" rx="6" class="hl"/><line x1="1273.8" y1="256.6" x2="1338.4" y2="290.7" class="ar"/><polygon class="ah" points="1357.8,300.9 1333.7,299.5 1343.1,281.8"/><rect x="42.2" y="818.6" width="224.4" height="16.5" rx="6" class="hl"/><line x1="42.2" y1="818.6" x2="115.0" y2="824.0" class="ar"/><polygon class="ah" points="137.0,825.6 114.3,834.0 115.8,814.0"/><rect x="1324.1" y="21.9" width="245.9" height="25.4" rx="6" class="hl"/><line x1="1324.1" y1="28.0" x2="1397.0" y2="31.9" class="ar"/><polygon class="ah" points="1419.0,33.1 1396.5,41.9 1397.5,21.9"/></svg><span class="bd" style="left:10.15%;top:2.80%">1</span><span class="bd" style="left:26.84%;top:2.80%">2</span><span class="bd" style="left:17.30%;top:39.34%">3</span><span class="bd" style="left:59.72%;top:44.04%">4</span><span class="bd" style="left:79.61%;top:25.66%">5</span><span class="bd" style="left:2.64%;top:81.86%">6</span><span class="bd" style="left:82.76%;top:2.80%">7</span></div><figcaption><b>Tela inicial</b><ol class="lg"><li><span class="bd s">1</span>Camadas: Infraestrutura (rede) e IoT / Logs (sala do rack)</li><li><span class="bd s">2</span>Menus: Navegar, Rede, Equipamentos, Laboratório, Simulação</li><li><span class="bd s">3</span>Matriz — clique para entrar</li><li><span class="bd s">4</span>Filial — clique para entrar</li><li><span class="bd s">5</span>Nuvem AWS — clique para abrir o console</li><li><span class="bd s">6</span>Legenda dos enlaces ao vivo</li><li><span class="bd s">7</span>Contador de túneis ativos e tráfego</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e2"><div class="rail"><span class="dot">2</span></div><div class="stb"><h2><span class="ico">🏢</span>Prédio e andares</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Corte do prédio mostrando os 3 andares e a VLAN de cada um. É a porta de entrada para os PCs e para o rack.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>1º andar = T.I (VLAN 8) · 2º = Colaboradores (VLAN 5) · 3º = Servidores e rack (VLAN 3). Cada andar tem seus PCs ligados ao switch do 3º andar.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Clique diretamente no <b>andar</b> desejado (ou no rótulo à direita).</li><li>Use <b>← Voltar</b> ou Alt+← para subir um nível.</li><li>3º andar abre a <b>sala técnica</b> (rack, ESP32, câmera).</li></ol></div><p class="warn">⚠️ Corrigido na v3.1.1: à noite uma película de cor bloqueava os cliques no prédio.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/02_predio.jpg" alt="Corte do prédio da Matriz"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="334.4" y="141.6" width="505.2" height="308.9" rx="6" class="hl"/><line x1="334.4" y1="141.6" x2="396.7" y2="179.7" class="ar"/><polygon class="ah" points="415.5,191.1 391.5,188.2 401.9,171.1"/><rect x="334.4" y="280.6" width="505.2" height="322.7" rx="6" class="hl"/><line x1="334.4" y1="280.6" x2="396.0" y2="319.9" class="ar"/><polygon class="ah" points="414.5,331.7 390.6,328.3 401.3,311.5"/><rect x="334.4" y="433.4" width="505.2" height="322.7" rx="6" class="hl"/><line x1="334.4" y1="433.4" x2="396.0" y2="472.7" class="ar"/><polygon class="ah" points="414.5,484.5 390.6,481.1 401.3,464.3"/><rect x="897.2" y="290.2" width="427.2" height="82.2" rx="6" class="hl"/><line x1="897.2" y1="290.2" x2="968.9" y2="304.0" class="ar"/><polygon class="ah" points="990.5,308.2 967.0,313.8 970.7,294.2"/><rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl"/><line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar"/><polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9"/></svg><span class="bd" style="left:20.90%;top:14.16%">1</span><span class="bd" style="left:20.90%;top:28.06%">2</span><span class="bd" style="left:20.90%;top:43.34%">3</span><span class="bd" style="left:56.07%;top:29.02%">4</span><span class="bd" style="left:1.60%;top:6.03%">5</span></div><figcaption><b>Corte do prédio da Matriz</b><ol class="lg"><li><span class="bd s">1</span>3º andar — servidores e rack</li><li><span class="bd s">2</span>2º andar — colaboradores</li><li><span class="bd s">3</span>1º andar — T.I</li><li><span class="bd s">4</span>Rótulo clicável (mesmo efeito)</li><li><span class="bd s">5</span>Trilha de navegação e botão Voltar</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e3"><div class="rail"><span class="dot">3</span></div><div class="stb"><h2><span class="ico">🖥️</span>Andar e PCs</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Vista isométrica do andar com as mesas. Cada PC tem nome, IP e usuário.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Todos os PCs falam com o switch (VLAN) e daí ao FortiGate. Passar o mouse no PC mostra o host; clicar abre a área de trabalho dele.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Clique num PC — por exemplo <b>TI-02</b> (1º andar) ou <b>COLAB-01</b> (2º).</li><li>TI-ADMIN é o único PC que acessa <b>/admin</b> do site.</li><li>Comparar PC da T.I × PC de colaborador é a melhor demonstração das regras.</li></ol></div><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/03_andar.jpg" alt="1º andar — T.I"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big"/><rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl"/><line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar"/><polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9"/></svg><span class="bd" style="left:3.03%;top:12.96%">1</span><span class="bd" style="left:1.60%;top:6.03%">2</span></div><figcaption><b>1º andar — T.I</b><ol class="lg"><li><span class="bd s">1</span>Clique em um PC para abrir a área de trabalho</li><li><span class="bd s">2</span>Trilha: Cidade › Matriz › 1º andar</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e4"><div class="rail"><span class="dot">4</span></div><div class="stb"><h2><span class="ico">🪟</span>Área de trabalho do PC</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Um Windows simulado: Explorador de Arquivos, Croner (navegador), Prompt de Comando, Bloco de Notas, Iniciar, bloqueio e troca de usuário.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Tudo que o PC faz passa pela rede simulada: DNS do AD, FortiGate (filtro web), compartilhamentos SMB, ping/ssh. Políticas do AD (GPO) mudam o que o usuário pode fazer.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Abra o <b>Explorador</b>: pastas de rede D: (Colaboradores) e E: (T.I).</li><li>Tente <code>\\servidor\TI</code> como colaborador → “Acesso negado” com detalhes.</li><li>Crie/exclua uma pasta ou .txt na unidade D: e veja em “Recentes”.</li></ol></div><p class="warn">⚠️ Exclusão em pasta de rede é permanente, como no Windows.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/04_desktop.jpg" alt="Área de trabalho do TI-02"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="24.4" y="54.4" width="104.4" height="95.6" rx="6" class="hl"/><line x1="25.6" y1="54.4" x2="56.2" y2="83.1" class="ar"/><polygon class="ah" points="72.3,98.1 49.4,90.4 63.1,75.8"/><rect x="24.4" y="250.0" width="104.4" height="95.6" rx="6" class="hl"/><line x1="25.6" y1="250.0" x2="56.2" y2="278.6" class="ar"/><polygon class="ah" points="72.3,293.7 49.4,286.0 63.1,271.3"/><rect x="24.4" y="347.8" width="104.4" height="97.5" rx="6" class="hl"/><line x1="25.6" y1="347.8" x2="56.4" y2="377.2" class="ar"/><polygon class="ah" points="72.3,392.4 49.5,384.4 63.3,370.0"/><rect x="17.8" y="921.1" width="1564.4" height="53.3" rx="6" class="hl"/><line x1="25.6" y1="921.1" x2="98.6" y2="923.6" class="ar"/><polygon class="ah" points="120.5,924.4 98.2,933.6 98.9,913.6"/><rect x="1413.3" y="926.1" width="62.2" height="44.4" rx="6" class="hl"/></svg><span class="bd" style="left:1.60%;top:5.44%">1</span><span class="bd" style="left:1.60%;top:25.00%">2</span><span class="bd" style="left:1.60%;top:34.78%">3</span><span class="bd" style="left:1.60%;top:92.11%">4</span><span class="bd" style="left:88.33%;top:92.61%">5</span></div><figcaption><b>Área de trabalho do TI-02</b><ol class="lg"><li><span class="bd s">1</span>Lixeira</li><li><span class="bd s">2</span>Croner — navegador</li><li><span class="bd s">3</span>Prompt de Comando</li><li><span class="bd s">4</span>Barra de tarefas e Iniciar</li><li><span class="bd s">5</span>Bandeja: rede/relógio</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/05_explorer.jpg" alt="Explorador de Arquivos"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="247.8" y="295.6" width="244.4" height="543.3" rx="6" class="hl"/><line x1="247.8" y1="295.6" x2="277.7" y2="362.1" class="ar"/><polygon class="ah" points="286.8,382.2 268.6,366.2 286.8,358.0"/><rect x="416.7" y="252.2" width="697.8" height="35.6" rx="6" class="hl"/><line x1="416.7" y1="252.2" x2="489.6" y2="255.9" class="ar"/><polygon class="ah" points="511.5,257.1 489.1,265.9 490.1,246.0"/><rect x="492.2" y="295.6" width="908.9" height="543.3" rx="6" class="hl"/><line x1="492.2" y1="295.6" x2="554.9" y2="333.0" class="ar"/><polygon class="ah" points="573.8,344.3 549.7,341.6 560.0,324.4"/><rect x="247.8" y="196.7" width="1153.3" height="48.9" rx="6" class="hl"/><line x1="247.8" y1="196.7" x2="320.7" y2="199.8" class="ar"/><polygon class="ah" points="342.7,200.7 320.3,209.7 321.1,189.8"/></svg><span class="bd" style="left:15.49%;top:29.56%">1</span><span class="bd" style="left:26.04%;top:25.22%">2</span><span class="bd" style="left:30.76%;top:29.56%">3</span><span class="bd" style="left:15.49%;top:19.67%">4</span></div><figcaption><b>Explorador de Arquivos</b><ol class="lg"><li><span class="bd s">1</span>Painel de navegação (Este Computador, rede)</li><li><span class="bd s">2</span>Barra de endereço — aceite \\servidor\pasta</li><li><span class="bd s">3</span>Conteúdo e Acesso rápido</li><li><span class="bd s">4</span>Comandos: novo, recortar, propriedades…</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e5"><div class="rail"><span class="dot">5</span></div><div class="stb"><h2><span class="ico">⌨️</span>Prompt de Comando</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Console real de diagnóstico: ipconfig, ping, tracert, nslookup, ssh, mkdir, dir… com respostas calculadas pela rede simulada.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>O ping percorre salto a salto (switch → FW → túnel). Se você derruba um enlace, o comando muda de resultado na hora.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>No TI-02: <code>ipconfig /all</code> · <code>ping goonar.com</code> · <code>tracert 8.8.8.8</code>.</li><li><code>ssh pacheco@col</code> + <b>Tab</b> completa o IP; depois <code>mkdir C:\Users\ana.lima\Desktop\reuniao</code> e <code>exit</code>.</li><li>Em COLAB-01 o prompt é <b>bloqueado pela GPO</b>; libere em Simulação ▸ Laboratório.</li></ol></div><p class="warn">⚠️ ssh só funciona para usuários do grupo T.I (ana.lima é negada, como no real).</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/06_cmd.jpg" alt="ipconfig, ping e tracert"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="361.1" y="287.8" width="975.6" height="614.7" rx="6" class="hl"/><line x1="361.1" y1="287.8" x2="422.9" y2="326.7" class="ar"/><polygon class="ah" points="441.5,338.4 417.5,335.2 428.2,318.2"/></svg><span class="bd" style="left:22.57%;top:28.78%">1</span></div><figcaption><b>ipconfig, ping e tracert</b><ol class="lg"><li><span class="bd s">1</span>Terminal: digite comandos; ↑ repete, Tab completa</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e6"><div class="rail"><span class="dot">6</span></div><div class="stb"><h2><span class="ico">🌐</span>Site de logs (Croner)</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>O site real do projeto: login, painel Rack Matrix (ocorrências, clima, quem está na sala), aba Câmera, /admin e /cadastro.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Navegador do PC → DNS → FortiGate → servidor Debian (site/API/MQTT) → DynamoDB na AWS pelo túnel. Se o Debian ou o túnel cai, o site cai.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Abra o PC <b>TI-ADMIN</b>, clique em Croner e na barra de favoritos <b>ELO5 · Logs IoT</b>.</li><li>Entre com um usuário do site (veja a caixa de senhas ao fim). O login leva 3–5 s: o botão mostra “Entrando…”.</li><li><b>/admin</b> e <b>/cadastro</b> só abrem neste PC; em outros dá 403.</li></ol></div><p class="warn">⚠️ Cadastro novo só é aprovado pelo administrador (marchetti).</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/23_site.jpg" alt="Painel logado no TI-ADMIN"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="112.2" y="214.4" width="1375.6" height="717.8" rx="6" class="hl"/><line x1="112.2" y1="214.4" x2="176.9" y2="248.2" class="ar"/><polygon class="ah" points="196.4,258.4 172.3,257.1 181.6,239.3"/><rect x="114.4" y="103.3" width="1566.7" height="966.7" rx="6" class="hl big"/></svg><span class="bd" style="left:7.01%;top:21.44%">1</span><span class="bd" style="left:9.35%;top:13.93%">2</span></div><figcaption><b>Painel logado no TI-ADMIN</b><ol class="lg"><li><span class="bd s">1</span>Janela do navegador Croner</li><li><span class="bd s">2</span>Janela do PC</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e7"><div class="rail"><span class="dot">7</span></div><div class="stb"><h2><span class="ico">🗄️</span>Sala técnica e rack</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>3º andar: a sala com rack, ESP32, sensores e câmera. A vista frontal do rack permite mexer nos cabos.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Os cabos que você vê são os mesmos links da topologia: cortar o tronco Gi1/0/24 derruba os PCs; LEDs apagam.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Clique no rack → <b>vista frontal</b>.</li><li>Arraste uma ponta de cabo para outra porta; use <b>Cortar cabo</b> no painel direito.</li><li>Clique no equipamento (FW, switch, ESXi…) para abrir a tela dele.</li></ol></div><p class="warn">⚠️ O FortiGate está desenhado com as portas à frente para os cabos serem arrastáveis (no real ficam atrás).</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/08_rackroom.jpg" alt="Sala do rack (3º andar)"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big"/><rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl"/><line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar"/><polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9"/></svg><span class="bd" style="left:3.03%;top:12.96%">1</span><span class="bd" style="left:1.60%;top:6.03%">2</span></div><figcaption><b>Sala do rack (3º andar)</b><ol class="lg"><li><span class="bd s">1</span>Clique no rack</li><li><span class="bd s">2</span>Trilha</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/09_rackfront.jpg" alt="Vista frontal do rack"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big"/><rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl"/><line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar"/><polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9"/></svg><span class="bd" style="left:3.03%;top:12.96%">1</span><span class="bd" style="left:1.60%;top:6.03%">2</span></div><figcaption><b>Vista frontal do rack</b><ol class="lg"><li><span class="bd s">1</span>Rack, cabos e LEDs ao vivo</li><li><span class="bd s">2</span>Trilha / voltar</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e8"><div class="rail"><span class="dot">8</span></div><div class="stb"><h2><span class="ico">🛡️</span>FortiGate (firewall)</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Interface estilo FortiOS e CLI: políticas, rotas, VPN, filtro web, logs. É quem decide quem fala com quem.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Cada pacote da simulação passa pelas políticas daqui. Editar uma política muda o resultado do ping, do site e do filtro de web na hora.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Menu <b>Equipamentos ▸ Matriz ▸ FortiGate</b>. Login: usuário <code>admin</code>.</li><li><b>Política e objetos ▸ Política de firewall</b>: desative uma política (ex.: M04) e teste o navegador do PC.</li><li>Reative em seguida; veja <b>Túneis IPsec</b> e <b>Filtro web</b>.</li></ol></div><p class="warn">⚠️ Políticas M01–M15 / F01–F12 seguem o documento v2.4; exceções estão no relatório.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/10_fw.jpg" alt="Painel de status"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="90.0" y="150.0" width="231.1" height="760.0" rx="6" class="hl"/><line x1="90.0" y1="150.0" x2="111.2" y2="219.8" class="ar"/><polygon class="ah" points="117.6,240.9 101.7,222.8 120.8,216.9"/><rect x="321.1" y="150.0" width="1188.9" height="760.0" rx="6" class="hl big"/><rect x="90.0" y="105.6" width="1420.0" height="44.4" rx="6" class="hl"/><line x1="90.0" y1="105.6" x2="163.0" y2="107.8" class="ar"/><polygon class="ah" points="185.0,108.5 162.7,117.8 163.3,97.8"/></svg><span class="bd" style="left:5.62%;top:15.00%">1</span><span class="bd" style="left:22.27%;top:18.60%">2</span><span class="bd" style="left:5.62%;top:10.56%">3</span></div><figcaption><b>Painel de status</b><ol class="lg"><li><span class="bd s">1</span>Menu de navegação</li><li><span class="bd s">2</span>Painel: CPU, sessões, túneis, throughput</li><li><span class="bd s">3</span>Barra superior (VDOM)</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/11_fw_pol.jpg" alt="Política de firewall"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="363.3" y="223.3" width="1153.3" height="70.0" rx="6" class="hl"/><line x1="363.3" y1="223.3" x2="436.2" y2="227.8" class="ar"/><polygon class="ah" points="458.2,229.1 435.6,237.7 436.8,217.8"/><rect x="364.4" y="305.6" width="2016.7" height="731.1" rx="6" class="hl big"/><rect x="114.4" y="174.4" width="231.1" height="760.0" rx="6" class="hl"/><line x1="114.4" y1="174.4" x2="135.7" y2="244.3" class="ar"/><polygon class="ah" points="142.1,265.3 126.1,247.2 145.3,241.4"/></svg><span class="bd" style="left:22.71%;top:22.33%">1</span><span class="bd" style="left:24.98%;top:34.16%">2</span><span class="bd" style="left:7.15%;top:17.44%">3</span></div><figcaption><b>Política de firewall</b><ol class="lg"><li><span class="bd s">1</span>Criar, editar, ativar/desativar</li><li><span class="bd s">2</span>Tabela de políticas</li><li><span class="bd s">3</span>Menu lateral</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e9"><div class="rail"><span class="dot">9</span></div><div class="stb"><h2><span class="ico">🔀</span>Switch Cisco (CLI)</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Console do Catalyst 2960S: VLANs, portas, tronco, MACs.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Define em qual VLAN cada PC está. Mudar a VLAN de uma porta muda o IP/regra do PC.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Equipamentos ▸ Switch. Login <code>admin</code>; depois <code>enable</code>.</li><li><code>show vlan brief</code>, <code>show interfaces status</code>, <code>show mac address-table</code>.</li><li>Para mover um PC de VLAN use a porta ociosa Gi1/0/12: <code>switchport access vlan 5</code>.</li></ol></div><p class="warn">⚠️ Não há porta livre na VLAN 5; Gi1/0/4–7 estão ocupadas.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/12_swcli.jpg" alt="show interfaces status"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="290.0" y="205.6" width="1020.0" height="32.6" rx="6" class="hl"/><line x1="290.0" y1="205.6" x2="363.0" y2="207.9" class="ar"/><polygon class="ah" points="385.0,208.6 362.6,217.9 363.3,197.9"/><rect x="290.0" y="238.1" width="1020.0" height="571.9" rx="6" class="hl"/><line x1="290.0" y1="238.1" x2="353.7" y2="273.8" class="ar"/><polygon class="ah" points="372.9,284.6 348.8,282.5 358.6,265.1"/></svg><span class="bd" style="left:18.12%;top:20.56%">1</span><span class="bd" style="left:18.12%;top:23.81%">2</span></div><figcaption><b>show interfaces status</b><ol class="lg"><li><span class="bd s">1</span>Barra de status do switch</li><li><span class="bd s">2</span>Terminal IOS (Tab completa, ? ajuda)</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e10"><div class="rail"><span class="dot">10</span></div><div class="stb"><h2><span class="ico">🧱</span>Servidores: ESXi, AD e Debian</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>ESXi hospeda duas VMs: Windows Server (AD, DNS, DHCP, compartilhamentos) e Debian (site, API, MQTT).</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Desligar o AD derruba o DNS (ping por IP continua). Desligar o Debian derruba o site e o IoT. Ligar leva alguns segundos (boot simulado).</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li><b>ESXi</b>: Máquinas virtuais ▸ Ligar/Desligar/Reiniciar e console.</li><li><b>AD</b>: usuários, grupos, GPO, DNS, compartilhamentos.</li><li><b>Debian</b>: console (login <code>elo5</code>) com systemctl, logs, mosquitto.</li></ol></div><p class="warn">⚠️ Após religar, aguarde ~10 s antes de testar de novo.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/13_esxi.jpg" alt="ESXi Host Client"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="252.2" y="254.4" width="240.0" height="544.4" rx="6" class="hl"/><line x1="252.2" y1="254.4" x2="281.7" y2="321.2" class="ar"/><polygon class="ah" points="290.5,341.4 272.5,325.3 290.8,317.2"/><rect x="492.2" y="254.4" width="1002.2" height="544.4" rx="6" class="hl"/><line x1="492.2" y1="254.4" x2="556.4" y2="289.3" class="ar"/><polygon class="ah" points="575.7,299.8 551.6,298.1 561.1,280.5"/><rect x="252.2" y="798.9" width="1242.2" height="151.1" rx="6" class="hl"/><line x1="252.2" y1="798.9" x2="324.7" y2="807.7" class="ar"/><polygon class="ah" points="346.5,810.4 323.5,817.6 325.9,797.8"/></svg><span class="bd" style="left:15.76%;top:25.44%">1</span><span class="bd" style="left:30.76%;top:25.44%">2</span><span class="bd" style="left:15.76%;top:79.89%">3</span></div><figcaption><b>ESXi Host Client</b><ol class="lg"><li><span class="bd s">1</span>Navegação (host, VMs, rede)</li><li><span class="bd s">2</span>Resumo e recursos</li><li><span class="bd s">3</span>Tarefas recentes</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/14_ad.jpg" alt="Gerenciador do Servidor (AD)"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="310.0" y="270.0" width="211.1" height="671.1" rx="6" class="hl"/><line x1="310.0" y1="270.0" x2="331.9" y2="339.6" class="ar"/><polygon class="ah" points="338.5,360.6 322.4,342.6 341.4,336.6"/><rect x="521.1" y="358.9" width="964.4" height="582.2" rx="6" class="hl"/><line x1="521.1" y1="358.9" x2="583.6" y2="396.6" class="ar"/><polygon class="ah" points="602.4,408.0 578.4,405.2 588.8,388.1"/><rect x="521.1" y="311.1" width="964.4" height="47.8" rx="6" class="hl"/><line x1="521.1" y1="311.1" x2="594.0" y2="314.7" class="ar"/><polygon class="ah" points="616.0,315.8 593.5,324.7 594.5,304.7"/></svg><span class="bd" style="left:19.38%;top:27.00%">1</span><span class="bd" style="left:32.57%;top:35.89%">2</span><span class="bd" style="left:32.57%;top:31.11%">3</span></div><figcaption><b>Gerenciador do Servidor (AD)</b><ol class="lg"><li><span class="bd s">1</span>Seções: usuários, grupos, GPO, DNS, pastas</li><li><span class="bd s">2</span>Lista de usuários e computadores</li><li><span class="bd s">3</span>Ações</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/15_debian.jpg" alt="Console Debian"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="345.6" y="238.9" width="908.9" height="26.9" rx="6" class="hl"/><line x1="345.6" y1="238.9" x2="418.5" y2="241.0" class="ar"/><polygon class="ah" points="440.5,241.7 418.2,251.0 418.8,231.1"/><rect x="345.6" y="265.8" width="908.9" height="510.9" rx="6" class="hl"/><line x1="345.6" y1="265.8" x2="409.2" y2="301.5" class="ar"/><polygon class="ah" points="428.4,312.3 404.3,310.3 414.1,292.8"/></svg><span class="bd" style="left:21.60%;top:23.89%">1</span><span class="bd" style="left:21.60%;top:26.58%">2</span></div><figcaption><b>Console Debian</b><ol class="lg"><li><span class="bd s">1</span>Estado do servidor</li><li><span class="bd s">2</span>Terminal bash</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e11"><div class="rail"><span class="dot">11</span></div><div class="stb"><h2><span class="ico">🧭</span>Ferramentas de rede</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Três ferramentas para explicar a rede a qualquer plateia: mapa ao vivo, inspetor OSI (7 camadas, salto a salto) e captura de pacotes.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Todas usam o mesmo motor de rede: o que aparece aqui é exatamente o que o ping/site fizeram.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li><b>Rede ▸ Mapa vivo</b>: clique num equipamento e use Ping.</li><li><b>Rede ▸ Inspetor OSI</b>: escolha origem/destino/serviço e <b>▶ Executar</b>; clique em cada camada.</li><li><b>Rede ▸ Captura</b>: escolha o equipamento, <b>● Iniciar</b> e gere tráfego; clique num pacote.</li></ol></div><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/16_netmap.jpg" alt="Mapa da rede ao vivo"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="170.0" y="163.3" width="1308.9" height="82.3" rx="6" class="hl"/><line x1="170.0" y1="163.3" x2="242.9" y2="167.9" class="ar"/><polygon class="ah" points="264.8,169.3 242.2,177.9 243.5,157.9"/><rect x="170.0" y="245.6" width="975.6" height="655.5" rx="6" class="hl"/><line x1="170.0" y1="245.6" x2="230.6" y2="286.3" class="ar"/><polygon class="ah" points="248.9,298.6 225.0,294.6 236.2,278.0"/><rect x="1145.6" y="245.6" width="333.3" height="655.5" rx="6" class="hl"/><line x1="1145.6" y1="245.6" x2="1178.6" y2="310.7" class="ar"/><polygon class="ah" points="1188.6,330.3 1169.7,315.2 1187.6,306.2"/></svg><span class="bd" style="left:10.62%;top:16.33%">1</span><span class="bd" style="left:10.62%;top:24.56%">2</span><span class="bd" style="left:71.60%;top:24.56%">3</span></div><figcaption><b>Mapa da rede ao vivo</b><ol class="lg"><li><span class="bd s">1</span>Origem, destino e Ping</li><li><span class="bd s">2</span>Topologia: clique nos nós</li><li><span class="bd s">3</span>Detalhes do equipamento</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/17_osi.jpg" alt="Inspetor OSI"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="147.8" y="152.2" width="1353.3" height="53.9" rx="6" class="hl"/><line x1="147.8" y1="152.2" x2="220.7" y2="155.1" class="ar"/><polygon class="ah" points="242.7,156.0 220.3,165.1 221.1,145.1"/><rect x="147.8" y="242.3" width="1353.3" height="60.8" rx="6" class="hl"/><line x1="147.8" y1="242.3" x2="220.7" y2="245.6" class="ar"/><polygon class="ah" points="242.7,246.6 220.3,255.6 221.2,235.6"/><rect x="147.8" y="303.1" width="1353.3" height="609.1" rx="6" class="hl"/><line x1="147.8" y1="303.1" x2="214.3" y2="333.1" class="ar"/><polygon class="ah" points="234.4,342.1 210.2,342.2 218.5,323.9"/></svg><span class="bd" style="left:9.24%;top:15.22%">1</span><span class="bd" style="left:9.24%;top:24.23%">2</span><span class="bd" style="left:9.24%;top:30.31%">3</span></div><figcaption><b>Inspetor OSI</b><ol class="lg"><li><span class="bd s">1</span>Origem, destino, serviço, velocidade</li><li><span class="bd s">2</span>Caminho salto a salto</li><li><span class="bd s">3</span>7 camadas, cabeçalhos e linha do tempo</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/18_captura.jpg" alt="Captura de pacotes"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="194.4" y="198.9" width="1308.9" height="53.9" rx="6" class="hl"/><line x1="194.4" y1="198.9" x2="267.4" y2="201.9" class="ar"/><polygon class="ah" points="289.4,202.8 267.0,211.9 267.8,191.9"/><rect x="194.4" y="252.8" width="1308.9" height="389.7" rx="6" class="hl"/><line x1="194.4" y1="252.8" x2="264.4" y2="273.7" class="ar"/><polygon class="ah" points="285.5,279.9 261.6,283.2 267.3,264.1"/></svg><span class="bd" style="left:12.15%;top:19.89%">1</span><span class="bd" style="left:12.15%;top:25.28%">2</span></div><figcaption><b>Captura de pacotes</b><ol class="lg"><li><span class="bd s">1</span>Equipamento e filtro</li><li><span class="bd s">2</span>Pacotes e detalhe por camada</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/26_menu_rede.jpg" alt="Menu Rede"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="520.2" y="17.4" width="64.1" height="34.3" rx="6" class="hl"/><rect x="520.2" y="56.2" width="249.5" height="252.6" rx="6" class="hl"/><line x1="520.2" y1="56.2" x2="571.5" y2="108.1" class="ar"/><polygon class="ah" points="587.0,123.8 564.4,115.1 578.6,101.1"/></svg><span class="bd" style="left:32.51%;top:2.80%">1</span><span class="bd" style="left:32.51%;top:5.62%">2</span></div><figcaption><b>Menu Rede</b><ol class="lg"><li><span class="bd s">1</span>Menu aberto</li><li><span class="bd s">2</span>Itens do menu</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e12"><div class="rail"><span class="dot">12</span></div><div class="stb"><h2><span class="ico">🧪</span>Laboratório (falhas e testes)</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Botões para quebrar e consertar a rede ao vivo — a parte mais boa para apresentar.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>Cada cenário muda o estado real (cabo, energia, túnel, DHCP, API) e todas as telas reagem.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li><b>Cenários de falha</b>: cortar WAN, tronco, etc.; <b>Desfazer todos</b> restaura.</li><li><b>Túneis VPN</b>: derrube um e veja o caminho alternativo; ative o triângulo.</li><li><b>Energia dos equipamentos</b>, <b>API/banco fora</b> e <b>Liberar prompt (GPO)</b>.</li></ol></div><p class="warn">⚠️ Se algo ficar estranho: Laboratório ▸ Desfazer todos os cenários, ou Simulação ▸ Reiniciar toda a simulação.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/28_menu_lab.jpg" alt="Menu Laboratório"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="720.1" y="17.4" width="111.1" height="34.3" rx="6" class="hl"/><line x1="720.1" y1="28.0" x2="747.8" y2="31.3" class="ar"/><polygon class="ah" points="769.7,33.9 746.6,41.2 749.0,21.4"/><rect x="720.1" y="56.2" width="432.1" height="347.7" rx="6" class="hl"/><line x1="720.1" y1="56.2" x2="776.9" y2="101.9" class="ar"/><polygon class="ah" points="794.1,115.7 770.7,109.7 783.2,94.2"/></svg><span class="bd" style="left:45.00%;top:2.80%">1</span><span class="bd" style="left:45.00%;top:5.62%">2</span></div><figcaption><b>Menu Laboratório</b><ol class="lg"><li><span class="bd s">1</span>Menu</li><li><span class="bd s">2</span>Cenários de falha e atalhos</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/27_menu_equip.jpg" alt="Menu Equipamentos"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="586.6" y="17.4" width="131.3" height="34.3" rx="6" class="hl"/><line x1="586.6" y1="28.0" x2="624.3" y2="31.8" class="ar"/><polygon class="ah" points="646.2,34.0 623.3,41.7 625.3,21.8"/><rect x="586.6" y="56.2" width="244.4" height="120.7" rx="6" class="hl"/><line x1="586.6" y1="56.2" x2="652.0" y2="88.5" class="ar"/><polygon class="ah" points="671.7,98.2 647.6,97.5 656.4,79.5"/></svg><span class="bd" style="left:36.66%;top:2.80%">1</span><span class="bd" style="left:36.66%;top:5.62%">2</span></div><figcaption><b>Menu Equipamentos</b><ol class="lg"><li><span class="bd s">1</span>Menu</li><li><span class="bd s">2</span>Atalho para cada equipamento (Matriz, Filial, Internet e nuvem)</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/30_menu_nav.jpg" alt="Menu Navegar"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="429.5" y="17.4" width="88.5" height="34.3" rx="6" class="hl"/><rect x="429.5" y="56.2" width="244.4" height="216.8" rx="6" class="hl"/><line x1="429.5" y1="56.2" x2="484.1" y2="104.6" class="ar"/><polygon class="ah" points="500.5,119.2 477.4,112.1 490.7,97.1"/></svg><span class="bd" style="left:26.84%;top:2.80%">1</span><span class="bd" style="left:26.84%;top:5.62%">2</span></div><figcaption><b>Menu Navegar</b><ol class="lg"><li><span class="bd s">1</span>Menu</li><li><span class="bd s">2</span>Ir para cidade, prédios, andares, rack, AWS</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/29_menu_sim.jpg" alt="Menu Simulação"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="833.4" y="17.4" width="102.8" height="34.3" rx="6" class="hl"/><line x1="833.4" y1="28.0" x2="857.1" y2="31.0" class="ar"/><polygon class="ah" points="878.9,33.8 855.8,40.9 858.3,21.1"/><rect x="833.4" y="56.2" width="247.0" height="204.5" rx="6" class="hl"/><line x1="833.4" y1="56.2" x2="889.6" y2="102.7" class="ar"/><polygon class="ah" points="906.6,116.8 883.2,110.4 896.0,95.0"/></svg><span class="bd" style="left:52.09%;top:2.80%">1</span><span class="bd" style="left:52.09%;top:5.62%">2</span></div><figcaption><b>Menu Simulação</b><ol class="lg"><li><span class="bd s">1</span>Menu</li><li><span class="bd s">2</span>Velocidade, chaves de laboratório, tela cheia, reiniciar</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e13"><div class="rail"><span class="dot">13</span></div><div class="stb"><h2><span class="ico">☁️</span>Nuvem AWS</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>Console de nuvem: VPC, sub-redes, endpoint do DynamoDB, túneis VPN e tabelas.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>O Debian grava usuários e logs no DynamoDB passando pelo túnel Aws. Sem túnel, o site e o IoT perdem o banco.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Clique na nuvem da cidade (ou Navegar ▸ Nuvem AWS).</li><li><b>Mapa de recursos</b>: veja VPC, endpoint e túneis.</li><li><b>DynamoDB ▸ Explorar itens</b>: leia logs e usuários.</li></ol></div><p class="warn">⚠️ IPs públicos e IDs da AWS são fictícios.</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/19_aws.jpg" alt="Console de Nuvem"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big"/></svg><span class="bd" style="left:3.03%;top:12.96%">1</span></div><figcaption><b>Console de Nuvem</b><ol class="lg"><li><span class="bd s">1</span>Console: serviços, mapa da VPC e túneis</li></ol></figcaption></figure></div>
-<div class="next">⬇ próxima estação</div></div></section><section class="st" id="e14"><div class="rail"><span class="dot">14</span></div><div class="stb"><h2><span class="ico">📡</span>Camada IoT / Logs</h2>
-<div class="cards"><div class="c1"><h3>Para que serve</h3><p>A mesma sala do 3º andar, agora com pessoas, cartões NFC, porta, PIR, temperatura e buzzer.</p></div><div class="c2"><h3>Como se liga ao resto</h3><p>ESP32 → roteador IoT → MQTT (Debian) → API → DynamoDB → site. Cada passo é uma mensagem real na rede simulada.</p></div></div>
-<div class="do"><h3>Faça isto</h3><ol><li>Aba <b>IoT / Logs</b>: modos <b>Automático</b>, <b>Manual</b> e <b>Livre</b> (clique no bonequinho e escolha a ação).</li><li>Menu <b>IoT ▸ Cenários C01–C15</b> (autorizado, desconhecido, PIR, temperatura, broker fora…).</li><li>Clique nos ESP32/sensores para ver a placa com pinos ao vivo.</li></ol></div><p class="warn">⚠️ Negação leva ~2 s e há timeout de 3 s quando a API/rede estão fora (como no firmware).</p><div class="figs"><figure class="fig"><div class="shot"><img loading="lazy" src="img/20_iot.jpg" alt="Sala do rack no modo IoT"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="162.3" y="16.7" width="251.6" height="35.8" rx="6" class="hl"/><line x1="162.3" y1="28.0" x2="235.2" y2="31.8" class="ar"/><polygon class="ah" points="257.2,33.0 234.7,41.8 235.7,21.8"/><rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big"/></svg><span class="bd" style="left:10.15%;top:2.80%">1</span><span class="bd" style="left:3.03%;top:12.96%">2</span></div><figcaption><b>Sala do rack no modo IoT</b><ol class="lg"><li><span class="bd s">1</span>Alternar entre Infraestrutura e IoT / Logs</li><li><span class="bd s">2</span>Sala com pessoas e leitores</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/21_esp32.jpg" alt="Placa ESP32 da porta"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="242.2" y="164.4" width="1311.1" height="844.4" rx="6" class="hl big"/></svg><span class="bd" style="left:17.34%;top:20.04%">1</span></div><figcaption><b>Placa ESP32 da porta</b><ol class="lg"><li><span class="bd s">1</span>Esquema com pinos, serial e MQTT</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/22_sensor.jpg" alt="Sensor PIR"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="384.4" y="251.1" width="977.8" height="622.2" rx="6" class="hl"/><line x1="384.4" y1="251.1" x2="446.0" y2="290.3" class="ar"/><polygon class="ah" points="464.6,302.1 440.7,298.7 451.4,281.9"/></svg><span class="bd" style="left:24.03%;top:25.11%">1</span></div><figcaption><b>Sensor PIR</b><ol class="lg"><li><span class="bd s">1</span>Sensor e zona de detecção</li></ol></figcaption></figure><figure class="fig"><div class="shot"><img loading="lazy" src="img/24_router.jpg" alt="Roteador IoT"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="393.3" y="226.7" width="911.1" height="622.2" rx="6" class="hl"/><line x1="393.3" y1="226.7" x2="453.6" y2="267.8" class="ar"/><polygon class="ah" points="471.8,280.2 448.0,276.1 459.3,259.6"/></svg><span class="bd" style="left:24.58%;top:22.67%">1</span></div><figcaption><b>Roteador IoT</b><ol class="lg"><li><span class="bd s">1</span>Status, Wi-Fi e DHCP do roteador</li></ol></figcaption></figure></div>
-<div class="next end">🏁 fim da trilha</div></div></section>
-<h2 class="sec">Cenários IoT (menu IoT ▸ Cenários)</h2><div class="panel scroll"><table><thead><tr><th>ID</th><th>O que acontece</th><th>Resultado esperado</th></tr></thead><tbody><tr><td><b>C01</b></td><td>Cartão autorizado na porta</td><td>Permitido</td></tr><tr><td><b>C02</b></td><td>Cartão desconhecido</td><td>Negado</td></tr><tr><td><b>C03</b></td><td>Sem permissão de sala</td><td>Negado</td></tr><tr><td><b>C04</b></td><td>Saída com cartão e botão</td><td>Sai da sala</td></tr><tr><td><b>C05</b></td><td>Botão sem cartão</td><td>Só botão</td></tr><tr><td><b>C06</b></td><td>Cartão autorizado no rack</td><td>Permitido</td></tr><tr><td><b>C07</b></td><td>Rack sem entrar na sala</td><td>Negado</td></tr><tr><td><b>C08</b></td><td>Sem permissão de rack</td><td>Negado</td></tr><tr><td><b>C09</b></td><td>Sair com rack aberto</td><td>Saída negada</td></tr><tr><td><b>C10</b></td><td>PIR sem cartão 5 s</td><td>Alerta</td></tr><tr><td><b>C11</b></td><td>PIR sem cartão > 30 s</td><td>Crítico</td></tr><tr><td><b>C12</b></td><td>Temperatura > 32 °C</td><td>Alerta clima</td></tr><tr><td><b>C13</b></td><td>Broker/API parados</td><td>Timeout</td></tr><tr><td><b>C14</b></td><td>Evento gravado na nuvem</td><td>OK</td></tr><tr><td><b>C15</b></td><td>Túnel Aws derrubado</td><td>Timeout/negado</td></tr></tbody></table></div>
-<h2 class="sec">Roteiro de apresentação (≈ 10 min)</h2><div class="panel"><ol class="chk"><li><b>Cidade</b> (1 min): mostre os 3 túneis ativos; clique na Matriz.</li><li><b>Andares</b> (1 min): 3º andar → sala do rack → vista frontal; corte o tronco Gi1/0/24 e restaure.</li><li><b>PC T.I × colaborador</b> (2 min): ping, <code>\\servidor\TI</code> negado, prompt bloqueado pela GPO.</li><li><b>Firewall</b> (2 min): desative M04 e mostre a internet caindo; reative.</li><li><b>Inspetor OSI</b> (1 min): ping COLAB → AD salto a salto.</li><li><b>Laboratório</b> (1 min): derrube a VPN e mostre o caminho pela AWS.</li><li><b>IoT</b> (2 min): cenários C01, C02 e C11; abra o site no TI-ADMIN e mostre a ocorrência.</li></ol></div>
-<h2 class="sec">Antes de apresentar</h2><div class="two"><div class="panel"><h3 style="margin-top:0">Checklist</h3><ul class="chk"><li>☐ Simulação ▸ <b>Reiniciar toda a simulação</b> (estado limpo)</li><li>☐ Chip no topo: <b>Túneis 3/3</b></li><li>☐ Logar no site uma vez no TI-ADMIN (o primeiro acesso é o mais lento)</li><li>☐ Velocidade 1× (câmera lenta para o Inspetor OSI)</li><li>☐ Tela cheia (Simulação ▸ Tela cheia), janela ≥ 1440×900</li></ul></div>
-<div class="panel"><h3 style="margin-top:0">Senhas de demonstração</h3><p style="margin:.2em 0">Senha única <code>Elo5@Senai2026</code> — AD (pacheco, marchetti, ana.lima…), SSH, <code>enable</code> do switch e site (<code>marchetti@elo5system.local</code>, admin).</p><p style="margin:.2em 0">FortiGate: <code>admin</code> / <code>elo5</code> · Debian: <code>elo5</code> · ESXi: <code>root</code>.</p></div>
-<div class="panel"><h3 style="margin-top:0">Se algo der errado</h3><ul class="chk"><li>Tela “sem resposta”: aguarde 5 s e confira os túneis.</li><li>Laboratório ▸ <b>Desfazer todos os cenários</b>.</li><li>Servidor religado: espere ~10 s.</li><li>Último recurso: Simulação ▸ <b>Reiniciar</b>.</li></ul></div>
-<div class="panel"><h3 style="margin-top:0">Limites conhecidos</h3><ul class="chk"><li>Câmera ao vivo é uma simulação: mostra quem entra, sai e o alarme de “sem cartão” (carona).</li><li><code>reload</code> do switch não desfaz mudanças não salvas.</li><li>Itens definidos sem fonte estão listados nas notas de entrega.</li></ul></div></div>
-</div></body></html>
+      :root {
+         --bg: #0a1226;
+         --bg2: #101c3b;
+         --pn: #13224a;
+         --ln: #2a4a7a;
+         --tx: #e6eefc;
+         --mu: #9fb2d6;
+         --ac: #19d3b0;
+         --am: #ffb020;
+         --er: #ff5d6c;
+         color-scheme: dark
+      }
+
+      @media (prefers-color-scheme:light) {
+         :root:not([data-theme=dark]) {
+            --bg: #f4f7fc;
+            --bg2: #e8eef9;
+            --pn: #fff;
+            --ln: #c4d2ea;
+            --tx: #10203f;
+            --mu: #4a5f86;
+            --ac: #0a8f78;
+            --am: #b86e00;
+            color-scheme: light
+         }
+      }
+
+      :root[data-theme=light] {
+         --bg: #f4f7fc;
+         --bg2: #e8eef9;
+         --pn: #fff;
+         --ln: #c4d2ea;
+         --tx: #10203f;
+         --mu: #4a5f86;
+         --ac: #0a8f78;
+         --am: #b86e00;
+         color-scheme: light
+      }
+
+      * {
+         box-sizing: border-box
+      }
+
+      html {
+         scroll-behavior: smooth
+      }
+
+      body {
+         margin: 0;
+         background: var(--bg);
+         color: var(--tx);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         padding-left: max(16px, env(safe-area-inset-left));
+         padding-right: max(16px, env(safe-area-inset-right));
+         padding-block: 0 60px
+      }
+
+      .w {
+         max-width: 1180px;
+         margin: 0 auto
+      }
+
+      header.h {
+         padding-block: calc(env(safe-area-inset-top, 0px) + 28px) 8px
+      }
+
+      .kick {
+         color: var(--ac);
+         font-weight: 700;
+         letter-spacing: .04em;
+         font-size: 13px
+      }
+
+      h1 {
+         font-size: clamp(30px, 5vw, 48px);
+         line-height: 1.05;
+         letter-spacing: -.02em;
+         margin: 6px 0 10px
+      }
+
+      .lead {
+         max-width: 70ch;
+         color: var(--mu);
+         font-size: 17px;
+         margin: 0
+      }
+
+      .trail {
+         display: flex;
+         flex-wrap: wrap;
+         align-items: center;
+         gap: 8px 6px;
+         margin: 22px 0 8px
+      }
+
+      .pill {
+         display: inline-flex;
+         align-items: center;
+         gap: 7px;
+         padding: 6px 12px 6px 6px;
+         border: 1px solid var(--ln);
+         border-radius: 999px;
+         background: var(--pn);
+         color: var(--tx);
+         text-decoration: none;
+         font-size: 14px
+      }
+
+      .pill:hover {
+         border-color: var(--ac)
+      }
+
+      .pill i {
+         font-style: normal;
+         display: inline-grid;
+         place-items: center;
+         width: 24px;
+         height: 24px;
+         border-radius: 50%;
+         background: var(--ac);
+         color: #06201b;
+         font-weight: 800;
+         font-size: 13px
+      }
+
+      .pa {
+         color: var(--am);
+         font-weight: 800
+      }
+
+      h2.sec {
+         font-size: 24px;
+         margin: 44px 0 12px;
+         letter-spacing: -.01em
+      }
+
+      .panel {
+         background: var(--pn);
+         border: 1px solid var(--ln);
+         border-radius: 14px;
+         padding: 16px
+      }
+
+      .scroll {
+         overflow-x: auto
+      }
+
+      .dg {
+         width: 100%;
+         min-width: 640px;
+         height: auto;
+         display: block;
+         color: var(--am)
+      }
+
+      .dg .nd rect {
+         fill: #16305f;
+         stroke: #4aa8ff;
+         stroke-width: 1.6
+      }
+
+      .dg .nd .fw {
+         stroke: #ff8a5c
+      }
+
+      .dg .nd .aw {
+         stroke: #ffb020
+      }
+
+      .dg .nd .sv {
+         stroke: #19d3b0
+      }
+
+      .dg .nd .io {
+         stroke: #b58cff
+      }
+
+      .dg text {
+         fill: #e6eefc;
+         font: 600 14px system-ui, sans-serif;
+         text-anchor: middle
+      }
+
+      .dg text.s {
+         font: 500 11.5px system-ui, sans-serif;
+         fill: #a9bddf
+      }
+
+      .dg .ln path {
+         fill: none;
+         stroke: currentColor;
+         stroke-width: 2.2;
+         stroke-dasharray: 6 5
+      }
+
+      .dg .t1,
+      .dg .t2,
+      .dg .t3 {
+         stroke: #19d3b0 !important
+      }
+
+      :root[data-theme=light] .dg .nd rect {
+         fill: #dfe9fb
+      }
+
+      :root[data-theme=light] .dg text {
+         fill: #10203f
+      }
+
+      :root[data-theme=light] .dg text.s {
+         fill: #4a5f86
+      }
+
+      @media (prefers-color-scheme:light) {
+         :root:not([data-theme=dark]) .dg .nd rect {
+            fill: #dfe9fb
+         }
+
+         :root:not([data-theme=dark]) .dg text {
+            fill: #10203f
+         }
+
+         :root:not([data-theme=dark]) .dg text.s {
+            fill: #4a5f86
+         }
+      }
+
+      .how {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+         gap: 12px;
+         margin-top: 14px
+      }
+
+      .how div {
+         background: var(--bg2);
+         border: 1px solid var(--ln);
+         border-radius: 10px;
+         padding: 10px 12px;
+         font-size: 14.5px
+      }
+
+      .how b {
+         color: var(--ac)
+      }
+
+      .st {
+         display: grid;
+         grid-template-columns: 44px minmax(0, 1fr);
+         gap: 0 14px;
+         margin-top: 34px;
+         scroll-margin-top: 12px
+      }
+
+      .rail {
+         position: relative
+      }
+
+      .rail::after {
+         content: "";
+         position: absolute;
+         left: 21px;
+         top: 46px;
+         bottom: -34px;
+         width: 3px;
+         background: repeating-linear-gradient(var(--ln) 0 8px, transparent 8px 14px)
+      }
+
+      .dot {
+         position: sticky;
+         top: 12px;
+         display: grid;
+         place-items: center;
+         width: 44px;
+         height: 44px;
+         border-radius: 50%;
+         background: var(--ac);
+         color: #06201b;
+         font-weight: 800;
+         font-size: 19px;
+         box-shadow: 0 0 0 5px var(--bg)
+      }
+
+      .stb h2 {
+         margin: 2px 0 12px;
+         font-size: 27px;
+         letter-spacing: -.01em;
+         line-height: 1.15
+      }
+
+      .ico {
+         margin-right: 10px
+      }
+
+      .cards {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+         gap: 12px
+      }
+
+      .cards>div {
+         background: var(--pn);
+         border: 1px solid var(--ln);
+         border-radius: 12px;
+         padding: 12px 14px
+      }
+
+      .cards h3,
+      .do h3 {
+         margin: 0 0 4px;
+         font-size: 13px;
+         text-transform: none;
+         color: var(--ac);
+         letter-spacing: .02em
+      }
+
+      .cards p {
+         margin: 0
+      }
+
+      .c2 {
+         border-left: 4px solid var(--am) !important
+      }
+
+      .do {
+         margin-top: 12px;
+         background: var(--bg2);
+         border: 1px solid var(--ln);
+         border-radius: 12px;
+         padding: 12px 16px
+      }
+
+      .do ol {
+         margin: 6px 0 0;
+         padding-left: 22px
+      }
+
+      .do li {
+         margin: 5px 0
+      }
+
+      code {
+         background: #0003;
+         border: 1px solid var(--ln);
+         border-radius: 5px;
+         padding: 1px 6px;
+         font: 13.5px ui-monospace, Consolas, monospace;
+         word-break: break-all
+      }
+
+      .warn {
+         margin: 10px 0 0;
+         padding: 8px 12px;
+         border-left: 4px solid var(--am);
+         background: #ffb02014;
+         border-radius: 6px;
+         font-size: 14.5px
+      }
+
+      .figs {
+         display: grid;
+         gap: 22px;
+         margin-top: 16px
+      }
+
+      .fig {
+         margin: 0
+      }
+
+      .shot {
+         position: relative;
+         border: 1px solid var(--ln);
+         border-radius: 12px;
+         overflow: hidden;
+         background: #000
+      }
+
+      .shot img {
+         display: block;
+         width: 100%;
+         height: auto
+      }
+
+      .shot svg {
+         position: absolute;
+         inset: 0;
+         width: 100%;
+         height: 100%
+      }
+
+      .hl {
+         fill: #ffb02014;
+         stroke: #ffb020;
+         stroke-width: 3
+      }
+
+      .hl.big {
+         fill: none;
+         stroke-dasharray: 14 10;
+         stroke-width: 3
+      }
+
+      .ar {
+         stroke: #ffb020;
+         stroke-width: 5;
+         stroke-linecap: round
+      }
+
+      .ah {
+         fill: #ffb020
+      }
+
+      .bd {
+         position: absolute;
+         transform: translate(-50%, -50%);
+         display: grid;
+         place-items: center;
+         min-width: 26px;
+         height: 26px;
+         border-radius: 50%;
+         background: #ffb020;
+         color: #1b1200;
+         font-weight: 800;
+         font-size: 14px;
+         border: 2px solid #fff;
+         box-shadow: 0 2px 8px #0009
+      }
+
+      .bd.s {
+         position: static;
+         transform: none;
+         display: inline-grid;
+         margin-right: 9px;
+         min-width: 24px;
+         height: 24px;
+         font-size: 13px;
+         flex: none;
+         box-shadow: none;
+         border-color: var(--bg)
+      }
+
+      figcaption {
+         margin-top: 8px
+      }
+
+      figcaption>b {
+         font-size: 15px
+      }
+
+      .lg {
+         list-style: none;
+         margin: 8px 0 0;
+         padding: 0;
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+         gap: 6px 18px
+      }
+
+      .lg li {
+         display: flex;
+         align-items: center;
+         font-size: 14.5px
+      }
+
+      .next {
+         margin: 26px 0 0;
+         color: var(--am);
+         font-weight: 700;
+         font-size: 14px
+      }
+
+      .next.end {
+         color: var(--ac)
+      }
+
+      table {
+         border-collapse: collapse;
+         width: 100%;
+         font-size: 14.5px
+      }
+
+      th,
+      td {
+         text-align: left;
+         padding: 6px 10px;
+         border-bottom: 1px solid var(--ln)
+      }
+
+      th {
+         color: var(--mu)
+      }
+
+      .two {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+         gap: 14px
+      }
+
+      .chk li {
+         margin: 6px 0
+      }
+
+      .ok {
+         color: var(--ac)
+      }
+
+      @media (max-width:640px) {
+         .st {
+            grid-template-columns: 30px minmax(0, 1fr);
+            gap: 0 10px
+         }
+
+         .dot {
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+            box-shadow: 0 0 0 4px var(--bg)
+         }
+
+         .rail::after {
+            left: 13px;
+            top: 32px
+         }
+
+         .stb h2 {
+            font-size: 22px
+         }
+
+         .bd {
+            min-width: 20px;
+            height: 20px;
+            font-size: 11px;
+            border-width: 1.5px
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <div class="w">
+      <header class="h">
+         <div class="kick">ELO5 SYSTEM · GÊMEO DIGITAL v3.1</div>
+         <h1>Guia rápido: a trilha completa em 14 estações</h1>
+         <p class="lead">Siga as estações na ordem: cada uma diz <b>para que serve</b>, <b>como se liga ao resto</b> e o
+            que <b>fazer</b> para demonstrar. Os selos amarelos numerados nas telas apontam cada parte.</p>
+         <nav class="trail" aria-label="Trilha"><a class="pill" href="#e1"><i>1</i>Cidade</a><span class="pa">➜</span><a
+               class="pill" href="#e2"><i>2</i>Prédio e andares</a><span class="pa">➜</span><a class="pill"
+               href="#e3"><i>3</i>Andar e PCs</a><span class="pa">➜</span><a class="pill" href="#e4"><i>4</i>Área de
+               trabalho do PC</a><span class="pa">➜</span><a class="pill" href="#e5"><i>5</i>Prompt de Comando</a><span
+               class="pa">➜</span><a class="pill" href="#e6"><i>6</i>Site de logs (Croner)</a><span
+               class="pa">➜</span><a class="pill" href="#e7"><i>7</i>Sala técnica e rack</a><span class="pa">➜</span><a
+               class="pill" href="#e8"><i>8</i>FortiGate (firewall)</a><span class="pa">➜</span><a class="pill"
+               href="#e9"><i>9</i>Switch Cisco (CLI)</a><span class="pa">➜</span><a class="pill"
+               href="#e10"><i>10</i>Servidores: ESXi, AD e Debian</a><span class="pa">➜</span><a class="pill"
+               href="#e11"><i>11</i>Ferramentas de rede</a><span class="pa">➜</span><a class="pill"
+               href="#e12"><i>12</i>Laboratório (falhas e testes)</a><span class="pa">➜</span><a class="pill"
+               href="#e13"><i>13</i>Nuvem AWS</a><span class="pa">➜</span><a class="pill" href="#e14"><i>14</i>Camada
+               IoT / Logs</a></nav>
+      </header>
+      <h2 class="sec">Como tudo se comunica</h2>
+      <div class="panel scroll"><svg viewBox="0 0 920 430" class="dg" role="img"
+            aria-label="Como os componentes se comunicam">
+            <defs>
+               <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                  orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="currentColor" />
+               </marker>
+            </defs>
+            <g class="ln">
+               <path d="M130 120H210" marker-end="url(#a2)" />
+               <path d="M130 200H210" marker-end="url(#a2)" />
+               <path d="M330 160H400" marker-end="url(#a2)" />
+               <path d="M520 130C600 90 650 90 700 110" class="t1" marker-start="url(#a2)" marker-end="url(#a2)" />
+               <path d="M520 190C600 240 700 260 780 300" class="t2" marker-start="url(#a2)" marker-end="url(#a2)" />
+               <path d="M760 150V285" class="t3" marker-start="url(#a2)" marker-end="url(#a2)" />
+               <path d="M460 190V280" marker-end="url(#a2)" />
+               <path d="M335 340H255" marker-end="url(#a2)" />
+               <path d="M130 380H255" marker-end="url(#a2)" />
+            </g>
+            <g class="nd">
+               <rect x="20" y="90" width="110" height="60" rx="10" /><text x="75" y="115">PCs T.I</text><text x="75"
+                  y="133" class="s">VLAN 8</text>
+               <rect x="20" y="170" width="110" height="60" rx="10" /><text x="75" y="195">PCs colab.</text><text x="75"
+                  y="213" class="s">VLAN 5</text>
+               <rect x="210" y="125" width="120" height="70" rx="10" /><text x="270" y="155">Switch</text><text x="270"
+                  y="173" class="s">Cisco · VLANs</text>
+               <rect x="400" y="110" width="120" height="100" rx="10" class="fw" /><text x="460"
+                  y="150">FortiGate</text><text x="460" y="168" class="s">Matriz · políticas</text>
+               <rect x="700" y="80" width="160" height="70" rx="10" class="fw" /><text x="780"
+                  y="110">FortiGate</text><text x="780" y="128" class="s">Filial</text>
+               <rect x="700" y="290" width="190" height="90" rx="10" class="aw" /><text x="795" y="322">Nuvem
+                  AWS</text><text x="795" y="341" class="s">VPC · DynamoDB</text><text x="795" y="358"
+                  class="s">usuários + logs</text>
+               <rect x="335" y="285" width="250" height="110" rx="10" class="sv" /><text x="460" y="310">ESXi
+                  (servidores)</text><text x="460" y="332" class="s">AD: DNS · DHCP · arquivos</text><text x="460"
+                  y="350" class="s">Debian: site · API · MQTT</text><text x="460" y="368" class="s">(Mosquitto)</text>
+               <rect x="20" y="340" width="110" height="80" rx="10" class="io" /><text x="75" y="365">ESP32
+                  +</text><text x="75" y="383">sensores</text><text x="75" y="401" class="s">porta · rack</text>
+               <rect x="140" y="345" width="115" height="50" rx="10" class="io" /><text x="197"
+                  y="368">Roteador</text><text x="197" y="384" class="s">IoT · VLAN 10</text>
+            </g>
+            <g class="tl"><text x="610" y="78">VPN-Fillial</text><text x="700" y="250">Aws</text><text x="778"
+                  y="224">Aws-Filial</text><text x="268" y="70" class="s">todo PC passa pelo switch → FW</text><text
+                  x="470" y="250" class="s">HTTPS / MQTT 1883</text></g>
+         </svg>
+         <div class="how">
+            <div><b>Rede:</b> PC → switch (VLAN) → FortiGate (políticas) → túnel IPsec → Filial ou AWS (a AWS só é
+               alcançada pelos túneis VPN, nunca direto pela Internet).</div>
+            <div><b>Servidores:</b> o AD dá DNS, DHCP e arquivos; o Debian roda o site, a API e o MQTT.</div>
+            <div><b>IoT:</b> ESP32 → roteador → MQTT → API → DynamoDB → site. A câmera é ilustrativa.</div>
+            <div><b>Triângulo VPN:</b> VPN-Fillial, Aws e Aws-Filial, os três ativos por padrão.</div>
+         </div>
+      </div>
+      <section class="st" id="e1">
+         <div class="rail"><span class="dot">1</span></div>
+         <div class="stb">
+            <h2><span class="ico">🏙️</span>Cidade — a visão geral</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Painel de controle de tudo: mostra a Matriz, a Filial, a nuvem AWS e os túneis VPN que ligam os
+                     três lugares, ao vivo.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Os roplus de túnel são o estado real do FortiGate de cada lado. Se um túnel cai em qualquer tela,
+                     ele muda aqui.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Passe o mouse num prédio: aparece IP da WAN, firewall e quantidade de PCs.</li>
+                  <li>Clique num <b>túnel</b> (etiqueta tracejada) para ver as fases IKE e derrubar/subir.</li>
+                  <li>Clique na <b>nuvem AWS</b> para abrir o console; clique num <b>prédio</b> para entrar nele.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Os três túneis começam ativos (triângulo completo). Para testar falha use <b>Laboratório
+                  ▸ Túneis VPN</b>.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/01_cidade.jpg" alt="Tela inicial"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="162.3" y="16.7" width="251.6" height="35.8" rx="6" class="hl" />
+                        <line x1="162.3" y1="28.0" x2="235.2" y2="31.8" class="ar" />
+                        <polygon class="ah" points="257.2,33.0 234.7,41.8 235.7,21.8" />
+                        <rect x="429.5" y="17.4" width="506.8" height="34.3" rx="6" class="hl" />
+                        <line x1="429.5" y1="28.0" x2="502.4" y2="29.9" class="ar" />
+                        <polygon class="ah" points="524.4,30.5 502.2,39.9 502.7,19.9" />
+                        <rect x="276.8" y="393.4" width="417.3" height="344.7" rx="6" class="hl" />
+                        <line x1="276.8" y1="393.4" x2="333.1" y2="439.9" class="ar" />
+                        <polygon class="ah" points="350.1,453.9 326.7,447.6 339.5,432.2" />
+                        <rect x="955.6" y="440.4" width="378.4" height="300.3" rx="6" class="hl" />
+                        <line x1="955.6" y1="440.4" x2="1012.8" y2="485.8" class="ar" />
+                        <polygon class="ah" points="1030.0,499.5 1006.5,493.7 1019.0,478.0" />
+                        <rect x="1273.8" y="256.6" width="192.6" height="101.6" rx="6" class="hl" />
+                        <line x1="1273.8" y1="256.6" x2="1338.4" y2="290.7" class="ar" />
+                        <polygon class="ah" points="1357.8,300.9 1333.7,299.5 1343.1,281.8" />
+                        <rect x="42.2" y="818.6" width="224.4" height="16.5" rx="6" class="hl" />
+                        <line x1="42.2" y1="818.6" x2="115.0" y2="824.0" class="ar" />
+                        <polygon class="ah" points="137.0,825.6 114.3,834.0 115.8,814.0" />
+                        <rect x="1324.1" y="21.9" width="245.9" height="25.4" rx="6" class="hl" />
+                        <line x1="1324.1" y1="28.0" x2="1397.0" y2="31.9" class="ar" />
+                        <polygon class="ah" points="1419.0,33.1 1396.5,41.9 1397.5,21.9" />
+                     </svg><span class="bd" style="left:10.15%;top:2.80%">1</span><span class="bd"
+                        style="left:26.84%;top:2.80%">2</span><span class="bd"
+                        style="left:17.30%;top:39.34%">3</span><span class="bd"
+                        style="left:59.72%;top:44.04%">4</span><span class="bd"
+                        style="left:79.61%;top:25.66%">5</span><span class="bd"
+                        style="left:2.64%;top:81.86%">6</span><span class="bd" style="left:82.76%;top:2.80%">7</span>
+                  </div>
+                  <figcaption><b>Tela inicial</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Camadas: Infraestrutura (rede) e IoT / Logs (sala do rack)</li>
+                        <li><span class="bd s">2</span>Menus: Navegar, Rede, Equipamentos, Laboratório, Simulação</li>
+                        <li><span class="bd s">3</span>Matriz — clique para entrar</li>
+                        <li><span class="bd s">4</span>Filial — clique para entrar</li>
+                        <li><span class="bd s">5</span>Nuvem AWS — clique para abrir o console</li>
+                        <li><span class="bd s">6</span>Legenda dos enlaces ao vivo</li>
+                        <li><span class="bd s">7</span>Contador de túneis ativos e tráfego</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e2">
+         <div class="rail"><span class="dot">2</span></div>
+         <div class="stb">
+            <h2><span class="ico">🏢</span>Prédio e andares</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Corte do prédio mostrando os 3 andares e a VLAN de cada um. É a porta de entrada para os PCs e para
+                     o rack.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>1º andar = T.I (VLAN 8) · 2º = Colaboradores (VLAN 5) · 3º = Servidores e rack (VLAN 3). Cada andar
+                     tem seus PCs ligados ao switch do 3º andar.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Clique diretamente no <b>andar</b> desejado (ou no rótulo à direita).</li>
+                  <li>Use <b>← Voltar</b> ou Alt+← para subir um nível.</li>
+                  <li>3º andar abre a <b>sala técnica</b> (rack, ESP32, câmera).</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Corrigido na v3.1.1: à noite uma película de cor bloqueava os cliques no prédio.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/02_predio.jpg" alt="Corte do prédio da Matriz"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="334.4" y="141.6" width="505.2" height="308.9" rx="6" class="hl" />
+                        <line x1="334.4" y1="141.6" x2="396.7" y2="179.7" class="ar" />
+                        <polygon class="ah" points="415.5,191.1 391.5,188.2 401.9,171.1" />
+                        <rect x="334.4" y="280.6" width="505.2" height="322.7" rx="6" class="hl" />
+                        <line x1="334.4" y1="280.6" x2="396.0" y2="319.9" class="ar" />
+                        <polygon class="ah" points="414.5,331.7 390.6,328.3 401.3,311.5" />
+                        <rect x="334.4" y="433.4" width="505.2" height="322.7" rx="6" class="hl" />
+                        <line x1="334.4" y1="433.4" x2="396.0" y2="472.7" class="ar" />
+                        <polygon class="ah" points="414.5,484.5 390.6,481.1 401.3,464.3" />
+                        <rect x="897.2" y="290.2" width="427.2" height="82.2" rx="6" class="hl" />
+                        <line x1="897.2" y1="290.2" x2="968.9" y2="304.0" class="ar" />
+                        <polygon class="ah" points="990.5,308.2 967.0,313.8 970.7,294.2" />
+                        <rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl" />
+                        <line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar" />
+                        <polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9" />
+                     </svg><span class="bd" style="left:20.90%;top:14.16%">1</span><span class="bd"
+                        style="left:20.90%;top:28.06%">2</span><span class="bd"
+                        style="left:20.90%;top:43.34%">3</span><span class="bd"
+                        style="left:56.07%;top:29.02%">4</span><span class="bd" style="left:1.60%;top:6.03%">5</span>
+                  </div>
+                  <figcaption><b>Corte do prédio da Matriz</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>3º andar — servidores e rack</li>
+                        <li><span class="bd s">2</span>2º andar — colaboradores</li>
+                        <li><span class="bd s">3</span>1º andar — T.I</li>
+                        <li><span class="bd s">4</span>Rótulo clicável (mesmo efeito)</li>
+                        <li><span class="bd s">5</span>Trilha de navegação e botão Voltar</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e3">
+         <div class="rail"><span class="dot">3</span></div>
+         <div class="stb">
+            <h2><span class="ico">🖥️</span>Andar e PCs</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Vista isométrica do andar com as mesas. Cada PC tem nome, IP e usuário.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Todos os PCs falam com o switch (VLAN) e daí ao FortiGate. Passar o mouse no PC mostra o host;
+                     clicar abre a área de trabalho dele.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Clique num PC — por exemplo <b>TI-02</b> (1º andar) ou <b>COLAB-01</b> (2º).</li>
+                  <li>TI-ADMIN é o único PC que acessa <b>/admin</b> do site.</li>
+                  <li>Comparar PC da T.I × PC de colaborador é a melhor demonstração das regras.</li>
+               </ol>
+            </div>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/03_andar.jpg" alt="1º andar — T.I"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big" />
+                        <rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl" />
+                        <line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar" />
+                        <polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9" />
+                     </svg><span class="bd" style="left:3.03%;top:12.96%">1</span><span class="bd"
+                        style="left:1.60%;top:6.03%">2</span></div>
+                  <figcaption><b>1º andar — T.I</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Clique em um PC para abrir a área de trabalho</li>
+                        <li><span class="bd s">2</span>Trilha: Cidade › Matriz › 1º andar</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e4">
+         <div class="rail"><span class="dot">4</span></div>
+         <div class="stb">
+            <h2><span class="ico">🪟</span>Área de trabalho do PC</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Um Windows simulado: Explorador de Arquivos, Croner (navegador), Prompt de Comando, Bloco de Notas,
+                     Iniciar, bloqueio e troca de usuário.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Tudo que o PC faz passa pela rede simulada: DNS do AD, FortiGate (filtro web), compartilhamentos
+                     SMB, ping/ssh. Políticas do AD (GPO) mudam o que o usuário pode fazer.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Abra o <b>Explorador</b>: pastas de rede D: (Colaboradores) e E: (T.I).</li>
+                  <li>Tente <code>\\servidor\TI</code> como colaborador → “Acesso negado” com detalhes.</li>
+                  <li>Crie/exclua uma pasta ou .txt na unidade D: e veja em “Recentes”.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Exclusão em pasta de rede é permanente, como no Windows.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/04_desktop.jpg" alt="Área de trabalho do TI-02"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="24.4" y="54.4" width="104.4" height="95.6" rx="6" class="hl" />
+                        <line x1="25.6" y1="54.4" x2="56.2" y2="83.1" class="ar" />
+                        <polygon class="ah" points="72.3,98.1 49.4,90.4 63.1,75.8" />
+                        <rect x="24.4" y="250.0" width="104.4" height="95.6" rx="6" class="hl" />
+                        <line x1="25.6" y1="250.0" x2="56.2" y2="278.6" class="ar" />
+                        <polygon class="ah" points="72.3,293.7 49.4,286.0 63.1,271.3" />
+                        <rect x="24.4" y="347.8" width="104.4" height="97.5" rx="6" class="hl" />
+                        <line x1="25.6" y1="347.8" x2="56.4" y2="377.2" class="ar" />
+                        <polygon class="ah" points="72.3,392.4 49.5,384.4 63.3,370.0" />
+                        <rect x="17.8" y="921.1" width="1564.4" height="53.3" rx="6" class="hl" />
+                        <line x1="25.6" y1="921.1" x2="98.6" y2="923.6" class="ar" />
+                        <polygon class="ah" points="120.5,924.4 98.2,933.6 98.9,913.6" />
+                        <rect x="1413.3" y="926.1" width="62.2" height="44.4" rx="6" class="hl" />
+                     </svg><span class="bd" style="left:1.60%;top:5.44%">1</span><span class="bd"
+                        style="left:1.60%;top:25.00%">2</span><span class="bd"
+                        style="left:1.60%;top:34.78%">3</span><span class="bd"
+                        style="left:1.60%;top:92.11%">4</span><span class="bd" style="left:88.33%;top:92.61%">5</span>
+                  </div>
+                  <figcaption><b>Área de trabalho do TI-02</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Lixeira</li>
+                        <li><span class="bd s">2</span>Croner — navegador</li>
+                        <li><span class="bd s">3</span>Prompt de Comando</li>
+                        <li><span class="bd s">4</span>Barra de tarefas e Iniciar</li>
+                        <li><span class="bd s">5</span>Bandeja: rede/relógio</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/05_explorer.jpg" alt="Explorador de Arquivos"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="247.8" y="295.6" width="244.4" height="543.3" rx="6" class="hl" />
+                        <line x1="247.8" y1="295.6" x2="277.7" y2="362.1" class="ar" />
+                        <polygon class="ah" points="286.8,382.2 268.6,366.2 286.8,358.0" />
+                        <rect x="416.7" y="252.2" width="697.8" height="35.6" rx="6" class="hl" />
+                        <line x1="416.7" y1="252.2" x2="489.6" y2="255.9" class="ar" />
+                        <polygon class="ah" points="511.5,257.1 489.1,265.9 490.1,246.0" />
+                        <rect x="492.2" y="295.6" width="908.9" height="543.3" rx="6" class="hl" />
+                        <line x1="492.2" y1="295.6" x2="554.9" y2="333.0" class="ar" />
+                        <polygon class="ah" points="573.8,344.3 549.7,341.6 560.0,324.4" />
+                        <rect x="247.8" y="196.7" width="1153.3" height="48.9" rx="6" class="hl" />
+                        <line x1="247.8" y1="196.7" x2="320.7" y2="199.8" class="ar" />
+                        <polygon class="ah" points="342.7,200.7 320.3,209.7 321.1,189.8" />
+                     </svg><span class="bd" style="left:15.49%;top:29.56%">1</span><span class="bd"
+                        style="left:26.04%;top:25.22%">2</span><span class="bd"
+                        style="left:30.76%;top:29.56%">3</span><span class="bd" style="left:15.49%;top:19.67%">4</span>
+                  </div>
+                  <figcaption><b>Explorador de Arquivos</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Painel de navegação (Este Computador, rede)</li>
+                        <li><span class="bd s">2</span>Barra de endereço — aceite \\servidor\pasta</li>
+                        <li><span class="bd s">3</span>Conteúdo e Acesso rápido</li>
+                        <li><span class="bd s">4</span>Comandos: novo, recortar, propriedades…</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e5">
+         <div class="rail"><span class="dot">5</span></div>
+         <div class="stb">
+            <h2><span class="ico">⌨️</span>Prompt de Comando</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Console real de diagnóstico: ipconfig, ping, tracert, nslookup, ssh, mkdir, dir… com respostas
+                     calculadas pela rede simulada.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>O ping percorre salto a salto (switch → FW → túnel). Se você derruba um enlace, o comando muda de
+                     resultado na hora.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>No TI-02: <code>ipconfig /all</code> · <code>ping goonar.com</code> ·
+                     <code>tracert 8.8.8.8</code>.
+                  </li>
+                  <li><code>ssh pacheco@col</code> + <b>Tab</b> completa o IP; depois
+                     <code>mkdir C:\Users\ana.lima\Desktop\reuniao</code> e <code>exit</code>.
+                  </li>
+                  <li>Em COLAB-01 o prompt é <b>bloqueado pela GPO</b>; libere em Simulação ▸ Laboratório.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ ssh só funciona para usuários do grupo T.I (ana.lima é negada, como no real).</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/06_cmd.jpg" alt="ipconfig, ping e tracert"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="361.1" y="287.8" width="975.6" height="614.7" rx="6" class="hl" />
+                        <line x1="361.1" y1="287.8" x2="422.9" y2="326.7" class="ar" />
+                        <polygon class="ah" points="441.5,338.4 417.5,335.2 428.2,318.2" />
+                     </svg><span class="bd" style="left:22.57%;top:28.78%">1</span></div>
+                  <figcaption><b>ipconfig, ping e tracert</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Terminal: digite comandos; ↑ repete, Tab completa</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e6">
+         <div class="rail"><span class="dot">6</span></div>
+         <div class="stb">
+            <h2><span class="ico">🌐</span>Site de logs (Croner)</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>O site real do projeto: login, painel Rack Matrix (ocorrências, clima, quem está na sala), aba
+                     Câmera, /admin e /cadastro.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Navegador do PC → DNS → FortiGate → servidor Debian (site/API/MQTT) → DynamoDB na AWS pelo túnel.
+                     Se o Debian ou o túnel cai, o site cai.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Abra o PC <b>TI-ADMIN</b>, clique em Croner e na barra de favoritos <b>ELO5 · Logs IoT</b>.</li>
+                  <li>Entre com um usuário do site (veja a caixa de senhas ao fim). O login leva 3–5 s: o botão mostra
+                     “Entrando…”.</li>
+                  <li><b>/admin</b> e <b>/cadastro</b> só abrem neste PC; em outros dá 403.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Cadastro novo só é aprovado pelo administrador (marchetti).</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/23_site.jpg" alt="Painel logado no TI-ADMIN"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="112.2" y="214.4" width="1375.6" height="717.8" rx="6" class="hl" />
+                        <line x1="112.2" y1="214.4" x2="176.9" y2="248.2" class="ar" />
+                        <polygon class="ah" points="196.4,258.4 172.3,257.1 181.6,239.3" />
+                        <rect x="114.4" y="103.3" width="1566.7" height="966.7" rx="6" class="hl big" />
+                     </svg><span class="bd" style="left:7.01%;top:21.44%">1</span><span class="bd"
+                        style="left:9.35%;top:13.93%">2</span></div>
+                  <figcaption><b>Painel logado no TI-ADMIN</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Janela do navegador Croner</li>
+                        <li><span class="bd s">2</span>Janela do PC</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e7">
+         <div class="rail"><span class="dot">7</span></div>
+         <div class="stb">
+            <h2><span class="ico">🗄️</span>Sala técnica e rack</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>3º andar: a sala com rack, ESP32, sensores e câmera. A vista frontal do rack permite mexer nos
+                     cabos.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Os cabos que você vê são os mesmos links da topologia: cortar o tronco Gi1/0/24 derruba os PCs;
+                     LEDs apagam.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Clique no rack → <b>vista frontal</b>.</li>
+                  <li>Arraste uma ponta de cabo para outra porta; use <b>Cortar cabo</b> no painel direito.</li>
+                  <li>Clique no equipamento (FW, switch, ESXi…) para abrir a tela dele.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ O FortiGate está desenhado com as portas à frente para os cabos serem arrastáveis (no
+               real ficam atrás).</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/08_rackroom.jpg" alt="Sala do rack (3º andar)"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big" />
+                        <rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl" />
+                        <line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar" />
+                        <polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9" />
+                     </svg><span class="bd" style="left:3.03%;top:12.96%">1</span><span class="bd"
+                        style="left:1.60%;top:6.03%">2</span></div>
+                  <figcaption><b>Sala do rack (3º andar)</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Clique no rack</li>
+                        <li><span class="bd s">2</span>Trilha</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/09_rackfront.jpg" alt="Vista frontal do rack"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big" />
+                        <rect x="0.0" y="60.3" width="1600.0" height="33.3" rx="6" class="hl" />
+                        <line x1="25.6" y1="60.3" x2="98.6" y2="61.8" class="ar" />
+                        <polygon class="ah" points="120.6,62.3 98.4,71.8 98.8,51.9" />
+                     </svg><span class="bd" style="left:3.03%;top:12.96%">1</span><span class="bd"
+                        style="left:1.60%;top:6.03%">2</span></div>
+                  <figcaption><b>Vista frontal do rack</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Rack, cabos e LEDs ao vivo</li>
+                        <li><span class="bd s">2</span>Trilha / voltar</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e8">
+         <div class="rail"><span class="dot">8</span></div>
+         <div class="stb">
+            <h2><span class="ico">🛡️</span>FortiGate (firewall)</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Interface estilo FortiOS e CLI: políticas, rotas, VPN, filtro web, logs. É quem decide quem fala
+                     com quem.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Cada pacote da simulação passa pelas políticas daqui. Editar uma política muda o resultado do ping,
+                     do site e do filtro de web na hora.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Menu <b>Equipamentos ▸ Matriz ▸ FortiGate</b>. Login: usuário <code>admin</code>.</li>
+                  <li><b>Política e objetos ▸ Política de firewall</b>: desative uma política (ex.: M04) e teste o
+                     navegador do PC.</li>
+                  <li>Reative em seguida; veja <b>Túneis IPsec</b> e <b>Filtro web</b>.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Políticas M01–M15 / F01–F12 seguem o documento v2.4; exceções estão no relatório.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/10_fw.jpg" alt="Painel de status"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="90.0" y="150.0" width="231.1" height="760.0" rx="6" class="hl" />
+                        <line x1="90.0" y1="150.0" x2="111.2" y2="219.8" class="ar" />
+                        <polygon class="ah" points="117.6,240.9 101.7,222.8 120.8,216.9" />
+                        <rect x="321.1" y="150.0" width="1188.9" height="760.0" rx="6" class="hl big" />
+                        <rect x="90.0" y="105.6" width="1420.0" height="44.4" rx="6" class="hl" />
+                        <line x1="90.0" y1="105.6" x2="163.0" y2="107.8" class="ar" />
+                        <polygon class="ah" points="185.0,108.5 162.7,117.8 163.3,97.8" />
+                     </svg><span class="bd" style="left:5.62%;top:15.00%">1</span><span class="bd"
+                        style="left:22.27%;top:18.60%">2</span><span class="bd" style="left:5.62%;top:10.56%">3</span>
+                  </div>
+                  <figcaption><b>Painel de status</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Menu de navegação</li>
+                        <li><span class="bd s">2</span>Painel: CPU, sessões, túneis, throughput</li>
+                        <li><span class="bd s">3</span>Barra superior (VDOM)</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/11_fw_pol.jpg" alt="Política de firewall"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="363.3" y="223.3" width="1153.3" height="70.0" rx="6" class="hl" />
+                        <line x1="363.3" y1="223.3" x2="436.2" y2="227.8" class="ar" />
+                        <polygon class="ah" points="458.2,229.1 435.6,237.7 436.8,217.8" />
+                        <rect x="364.4" y="305.6" width="2016.7" height="731.1" rx="6" class="hl big" />
+                        <rect x="114.4" y="174.4" width="231.1" height="760.0" rx="6" class="hl" />
+                        <line x1="114.4" y1="174.4" x2="135.7" y2="244.3" class="ar" />
+                        <polygon class="ah" points="142.1,265.3 126.1,247.2 145.3,241.4" />
+                     </svg><span class="bd" style="left:22.71%;top:22.33%">1</span><span class="bd"
+                        style="left:24.98%;top:34.16%">2</span><span class="bd" style="left:7.15%;top:17.44%">3</span>
+                  </div>
+                  <figcaption><b>Política de firewall</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Criar, editar, ativar/desativar</li>
+                        <li><span class="bd s">2</span>Tabela de políticas</li>
+                        <li><span class="bd s">3</span>Menu lateral</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e9">
+         <div class="rail"><span class="dot">9</span></div>
+         <div class="stb">
+            <h2><span class="ico">🔀</span>Switch Cisco (CLI)</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Console do Catalyst 2960S: VLANs, portas, tronco, MACs.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Define em qual VLAN cada PC está. Mudar a VLAN de uma porta muda o IP/regra do PC.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Equipamentos ▸ Switch. Login <code>admin</code>; depois <code>enable</code>.</li>
+                  <li><code>show vlan brief</code>, <code>show interfaces status</code>,
+                     <code>show mac address-table</code>.
+                  </li>
+                  <li>Para mover um PC de VLAN use a porta ociosa Gi1/0/12: <code>switchport access vlan 5</code>.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Não há porta livre na VLAN 5; Gi1/0/4–7 estão ocupadas.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/12_swcli.jpg" alt="show interfaces status"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="290.0" y="205.6" width="1020.0" height="32.6" rx="6" class="hl" />
+                        <line x1="290.0" y1="205.6" x2="363.0" y2="207.9" class="ar" />
+                        <polygon class="ah" points="385.0,208.6 362.6,217.9 363.3,197.9" />
+                        <rect x="290.0" y="238.1" width="1020.0" height="571.9" rx="6" class="hl" />
+                        <line x1="290.0" y1="238.1" x2="353.7" y2="273.8" class="ar" />
+                        <polygon class="ah" points="372.9,284.6 348.8,282.5 358.6,265.1" />
+                     </svg><span class="bd" style="left:18.12%;top:20.56%">1</span><span class="bd"
+                        style="left:18.12%;top:23.81%">2</span></div>
+                  <figcaption><b>show interfaces status</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Barra de status do switch</li>
+                        <li><span class="bd s">2</span>Terminal IOS (Tab completa, ? ajuda)</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e10">
+         <div class="rail"><span class="dot">10</span></div>
+         <div class="stb">
+            <h2><span class="ico">🧱</span>Servidores: ESXi, AD e Debian</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>ESXi hospeda duas VMs: Windows Server (AD, DNS, DHCP, compartilhamentos) e Debian (site, API,
+                     MQTT).</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Desligar o AD derruba o DNS (ping por IP continua). Desligar o Debian derruba o site e o IoT. Ligar
+                     leva alguns segundos (boot simulado).</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li><b>ESXi</b>: Máquinas virtuais ▸ Ligar/Desligar/Reiniciar e console.</li>
+                  <li><b>AD</b>: usuários, grupos, GPO, DNS, compartilhamentos.</li>
+                  <li><b>Debian</b>: console (login <code>elo5</code>) com systemctl, logs, mosquitto.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Após religar, aguarde ~10 s antes de testar de novo.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/13_esxi.jpg" alt="ESXi Host Client"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="252.2" y="254.4" width="240.0" height="544.4" rx="6" class="hl" />
+                        <line x1="252.2" y1="254.4" x2="281.7" y2="321.2" class="ar" />
+                        <polygon class="ah" points="290.5,341.4 272.5,325.3 290.8,317.2" />
+                        <rect x="492.2" y="254.4" width="1002.2" height="544.4" rx="6" class="hl" />
+                        <line x1="492.2" y1="254.4" x2="556.4" y2="289.3" class="ar" />
+                        <polygon class="ah" points="575.7,299.8 551.6,298.1 561.1,280.5" />
+                        <rect x="252.2" y="798.9" width="1242.2" height="151.1" rx="6" class="hl" />
+                        <line x1="252.2" y1="798.9" x2="324.7" y2="807.7" class="ar" />
+                        <polygon class="ah" points="346.5,810.4 323.5,817.6 325.9,797.8" />
+                     </svg><span class="bd" style="left:15.76%;top:25.44%">1</span><span class="bd"
+                        style="left:30.76%;top:25.44%">2</span><span class="bd" style="left:15.76%;top:79.89%">3</span>
+                  </div>
+                  <figcaption><b>ESXi Host Client</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Navegação (host, VMs, rede)</li>
+                        <li><span class="bd s">2</span>Resumo e recursos</li>
+                        <li><span class="bd s">3</span>Tarefas recentes</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/14_ad.jpg" alt="Gerenciador do Servidor (AD)"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="310.0" y="270.0" width="211.1" height="671.1" rx="6" class="hl" />
+                        <line x1="310.0" y1="270.0" x2="331.9" y2="339.6" class="ar" />
+                        <polygon class="ah" points="338.5,360.6 322.4,342.6 341.4,336.6" />
+                        <rect x="521.1" y="358.9" width="964.4" height="582.2" rx="6" class="hl" />
+                        <line x1="521.1" y1="358.9" x2="583.6" y2="396.6" class="ar" />
+                        <polygon class="ah" points="602.4,408.0 578.4,405.2 588.8,388.1" />
+                        <rect x="521.1" y="311.1" width="964.4" height="47.8" rx="6" class="hl" />
+                        <line x1="521.1" y1="311.1" x2="594.0" y2="314.7" class="ar" />
+                        <polygon class="ah" points="616.0,315.8 593.5,324.7 594.5,304.7" />
+                     </svg><span class="bd" style="left:19.38%;top:27.00%">1</span><span class="bd"
+                        style="left:32.57%;top:35.89%">2</span><span class="bd" style="left:32.57%;top:31.11%">3</span>
+                  </div>
+                  <figcaption><b>Gerenciador do Servidor (AD)</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Seções: usuários, grupos, GPO, DNS, pastas</li>
+                        <li><span class="bd s">2</span>Lista de usuários e computadores</li>
+                        <li><span class="bd s">3</span>Ações</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/15_debian.jpg" alt="Console Debian"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="345.6" y="238.9" width="908.9" height="26.9" rx="6" class="hl" />
+                        <line x1="345.6" y1="238.9" x2="418.5" y2="241.0" class="ar" />
+                        <polygon class="ah" points="440.5,241.7 418.2,251.0 418.8,231.1" />
+                        <rect x="345.6" y="265.8" width="908.9" height="510.9" rx="6" class="hl" />
+                        <line x1="345.6" y1="265.8" x2="409.2" y2="301.5" class="ar" />
+                        <polygon class="ah" points="428.4,312.3 404.3,310.3 414.1,292.8" />
+                     </svg><span class="bd" style="left:21.60%;top:23.89%">1</span><span class="bd"
+                        style="left:21.60%;top:26.58%">2</span></div>
+                  <figcaption><b>Console Debian</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Estado do servidor</li>
+                        <li><span class="bd s">2</span>Terminal bash</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e11">
+         <div class="rail"><span class="dot">11</span></div>
+         <div class="stb">
+            <h2><span class="ico">🧭</span>Ferramentas de rede</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Três ferramentas para explicar a rede a qualquer plateia: mapa ao vivo, inspetor OSI (7 camadas,
+                     salto a salto) e captura de pacotes.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Todas usam o mesmo motor de rede: o que aparece aqui é exatamente o que o ping/site fizeram.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li><b>Rede ▸ Mapa vivo</b>: clique num equipamento e use Ping.</li>
+                  <li><b>Rede ▸ Inspetor OSI</b>: escolha origem/destino/serviço e <b>▶ Executar</b>; clique em cada
+                     camada.</li>
+                  <li><b>Rede ▸ Captura</b>: escolha o equipamento, <b>● Iniciar</b> e gere tráfego; clique num pacote.
+                  </li>
+               </ol>
+            </div>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/16_netmap.jpg" alt="Mapa da rede ao vivo"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="170.0" y="163.3" width="1308.9" height="82.3" rx="6" class="hl" />
+                        <line x1="170.0" y1="163.3" x2="242.9" y2="167.9" class="ar" />
+                        <polygon class="ah" points="264.8,169.3 242.2,177.9 243.5,157.9" />
+                        <rect x="170.0" y="245.6" width="975.6" height="655.5" rx="6" class="hl" />
+                        <line x1="170.0" y1="245.6" x2="230.6" y2="286.3" class="ar" />
+                        <polygon class="ah" points="248.9,298.6 225.0,294.6 236.2,278.0" />
+                        <rect x="1145.6" y="245.6" width="333.3" height="655.5" rx="6" class="hl" />
+                        <line x1="1145.6" y1="245.6" x2="1178.6" y2="310.7" class="ar" />
+                        <polygon class="ah" points="1188.6,330.3 1169.7,315.2 1187.6,306.2" />
+                     </svg><span class="bd" style="left:10.62%;top:16.33%">1</span><span class="bd"
+                        style="left:10.62%;top:24.56%">2</span><span class="bd" style="left:71.60%;top:24.56%">3</span>
+                  </div>
+                  <figcaption><b>Mapa da rede ao vivo</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Origem, destino e Ping</li>
+                        <li><span class="bd s">2</span>Topologia: clique nos nós</li>
+                        <li><span class="bd s">3</span>Detalhes do equipamento</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/17_osi.jpg" alt="Inspetor OSI"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="147.8" y="152.2" width="1353.3" height="53.9" rx="6" class="hl" />
+                        <line x1="147.8" y1="152.2" x2="220.7" y2="155.1" class="ar" />
+                        <polygon class="ah" points="242.7,156.0 220.3,165.1 221.1,145.1" />
+                        <rect x="147.8" y="242.3" width="1353.3" height="60.8" rx="6" class="hl" />
+                        <line x1="147.8" y1="242.3" x2="220.7" y2="245.6" class="ar" />
+                        <polygon class="ah" points="242.7,246.6 220.3,255.6 221.2,235.6" />
+                        <rect x="147.8" y="303.1" width="1353.3" height="609.1" rx="6" class="hl" />
+                        <line x1="147.8" y1="303.1" x2="214.3" y2="333.1" class="ar" />
+                        <polygon class="ah" points="234.4,342.1 210.2,342.2 218.5,323.9" />
+                     </svg><span class="bd" style="left:9.24%;top:15.22%">1</span><span class="bd"
+                        style="left:9.24%;top:24.23%">2</span><span class="bd" style="left:9.24%;top:30.31%">3</span>
+                  </div>
+                  <figcaption><b>Inspetor OSI</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Origem, destino, serviço, velocidade</li>
+                        <li><span class="bd s">2</span>Caminho salto a salto</li>
+                        <li><span class="bd s">3</span>7 camadas, cabeçalhos e linha do tempo</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/18_captura.jpg" alt="Captura de pacotes"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="194.4" y="198.9" width="1308.9" height="53.9" rx="6" class="hl" />
+                        <line x1="194.4" y1="198.9" x2="267.4" y2="201.9" class="ar" />
+                        <polygon class="ah" points="289.4,202.8 267.0,211.9 267.8,191.9" />
+                        <rect x="194.4" y="252.8" width="1308.9" height="389.7" rx="6" class="hl" />
+                        <line x1="194.4" y1="252.8" x2="264.4" y2="273.7" class="ar" />
+                        <polygon class="ah" points="285.5,279.9 261.6,283.2 267.3,264.1" />
+                     </svg><span class="bd" style="left:12.15%;top:19.89%">1</span><span class="bd"
+                        style="left:12.15%;top:25.28%">2</span></div>
+                  <figcaption><b>Captura de pacotes</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Equipamento e filtro</li>
+                        <li><span class="bd s">2</span>Pacotes e detalhe por camada</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/26_menu_rede.jpg" alt="Menu Rede"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="520.2" y="17.4" width="64.1" height="34.3" rx="6" class="hl" />
+                        <rect x="520.2" y="56.2" width="249.5" height="252.6" rx="6" class="hl" />
+                        <line x1="520.2" y1="56.2" x2="571.5" y2="108.1" class="ar" />
+                        <polygon class="ah" points="587.0,123.8 564.4,115.1 578.6,101.1" />
+                     </svg><span class="bd" style="left:32.51%;top:2.80%">1</span><span class="bd"
+                        style="left:32.51%;top:5.62%">2</span></div>
+                  <figcaption><b>Menu Rede</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Menu aberto</li>
+                        <li><span class="bd s">2</span>Itens do menu</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e12">
+         <div class="rail"><span class="dot">12</span></div>
+         <div class="stb">
+            <h2><span class="ico">🧪</span>Laboratório (falhas e testes)</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Botões para quebrar e consertar a rede ao vivo — a parte mais boa para apresentar.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>Cada cenário muda o estado real (cabo, energia, túnel, DHCP, API) e todas as telas reagem.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li><b>Cenários de falha</b>: cortar WAN, tronco, etc.; <b>Desfazer todos</b> restaura.</li>
+                  <li><b>Túneis VPN</b>: derrube um e veja o caminho alternativo; ative o triângulo.</li>
+                  <li><b>Energia dos equipamentos</b>, <b>API/banco fora</b> e <b>Liberar prompt (GPO)</b>.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Se algo ficar estranho: Laboratório ▸ Desfazer todos os cenários, ou Simulação ▸
+               Reiniciar toda a simulação.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/28_menu_lab.jpg" alt="Menu Laboratório"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="720.1" y="17.4" width="111.1" height="34.3" rx="6" class="hl" />
+                        <line x1="720.1" y1="28.0" x2="747.8" y2="31.3" class="ar" />
+                        <polygon class="ah" points="769.7,33.9 746.6,41.2 749.0,21.4" />
+                        <rect x="720.1" y="56.2" width="432.1" height="347.7" rx="6" class="hl" />
+                        <line x1="720.1" y1="56.2" x2="776.9" y2="101.9" class="ar" />
+                        <polygon class="ah" points="794.1,115.7 770.7,109.7 783.2,94.2" />
+                     </svg><span class="bd" style="left:45.00%;top:2.80%">1</span><span class="bd"
+                        style="left:45.00%;top:5.62%">2</span></div>
+                  <figcaption><b>Menu Laboratório</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Menu</li>
+                        <li><span class="bd s">2</span>Cenários de falha e atalhos</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/27_menu_equip.jpg" alt="Menu Equipamentos"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="586.6" y="17.4" width="131.3" height="34.3" rx="6" class="hl" />
+                        <line x1="586.6" y1="28.0" x2="624.3" y2="31.8" class="ar" />
+                        <polygon class="ah" points="646.2,34.0 623.3,41.7 625.3,21.8" />
+                        <rect x="586.6" y="56.2" width="244.4" height="120.7" rx="6" class="hl" />
+                        <line x1="586.6" y1="56.2" x2="652.0" y2="88.5" class="ar" />
+                        <polygon class="ah" points="671.7,98.2 647.6,97.5 656.4,79.5" />
+                     </svg><span class="bd" style="left:36.66%;top:2.80%">1</span><span class="bd"
+                        style="left:36.66%;top:5.62%">2</span></div>
+                  <figcaption><b>Menu Equipamentos</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Menu</li>
+                        <li><span class="bd s">2</span>Atalho para cada equipamento (Matriz, Filial, Internet e nuvem)
+                        </li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/30_menu_nav.jpg" alt="Menu Navegar"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="429.5" y="17.4" width="88.5" height="34.3" rx="6" class="hl" />
+                        <rect x="429.5" y="56.2" width="244.4" height="216.8" rx="6" class="hl" />
+                        <line x1="429.5" y1="56.2" x2="484.1" y2="104.6" class="ar" />
+                        <polygon class="ah" points="500.5,119.2 477.4,112.1 490.7,97.1" />
+                     </svg><span class="bd" style="left:26.84%;top:2.80%">1</span><span class="bd"
+                        style="left:26.84%;top:5.62%">2</span></div>
+                  <figcaption><b>Menu Navegar</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Menu</li>
+                        <li><span class="bd s">2</span>Ir para cidade, prédios, andares, rack, AWS</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/29_menu_sim.jpg" alt="Menu Simulação"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="833.4" y="17.4" width="102.8" height="34.3" rx="6" class="hl" />
+                        <line x1="833.4" y1="28.0" x2="857.1" y2="31.0" class="ar" />
+                        <polygon class="ah" points="878.9,33.8 855.8,40.9 858.3,21.1" />
+                        <rect x="833.4" y="56.2" width="247.0" height="204.5" rx="6" class="hl" />
+                        <line x1="833.4" y1="56.2" x2="889.6" y2="102.7" class="ar" />
+                        <polygon class="ah" points="906.6,116.8 883.2,110.4 896.0,95.0" />
+                     </svg><span class="bd" style="left:52.09%;top:2.80%">1</span><span class="bd"
+                        style="left:52.09%;top:5.62%">2</span></div>
+                  <figcaption><b>Menu Simulação</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Menu</li>
+                        <li><span class="bd s">2</span>Velocidade, chaves de laboratório, tela cheia, reiniciar</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e13">
+         <div class="rail"><span class="dot">13</span></div>
+         <div class="stb">
+            <h2><span class="ico">☁️</span>Nuvem AWS</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>Console de nuvem: VPC, sub-redes, endpoint do DynamoDB, túneis VPN e tabelas.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>O Debian grava usuários e logs no DynamoDB passando pelo túnel Aws. Sem túnel, o site e o IoT
+                     perdem o banco.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Clique na nuvem da cidade (ou Navegar ▸ Nuvem AWS).</li>
+                  <li><b>Mapa de recursos</b>: veja VPC, endpoint e túneis.</li>
+                  <li><b>DynamoDB ▸ Explorar itens</b>: leia logs e usuários.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ IPs públicos e IDs da AWS são fictícios.</p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/19_aws.jpg" alt="Console de Nuvem"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big" />
+                     </svg><span class="bd" style="left:3.03%;top:12.96%">1</span></div>
+                  <figcaption><b>Console de Nuvem</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Console: serviços, mapa da VPC e túneis</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next">⬇ próxima estação</div>
+         </div>
+      </section>
+      <section class="st" id="e14">
+         <div class="rail"><span class="dot">14</span></div>
+         <div class="stb">
+            <h2><span class="ico">📡</span>Camada IoT / Logs</h2>
+            <div class="cards">
+               <div class="c1">
+                  <h3>Para que serve</h3>
+                  <p>A mesma sala do 3º andar, agora com pessoas, cartões NFC, porta, PIR, temperatura e buzzer.</p>
+               </div>
+               <div class="c2">
+                  <h3>Como se liga ao resto</h3>
+                  <p>ESP32 → roteador IoT → MQTT (Debian) → API → DynamoDB → site. Cada passo é uma mensagem real na
+                     rede simulada.</p>
+               </div>
+            </div>
+            <div class="do">
+               <h3>Faça isto</h3>
+               <ol>
+                  <li>Aba <b>IoT / Logs</b>: modos <b>Automático</b>, <b>Manual</b> e <b>Livre</b> (clique no bonequinho
+                     e escolha a ação).</li>
+                  <li>Menu <b>IoT ▸ Cenários C01–C15</b> (autorizado, desconhecido, PIR, temperatura, broker fora…).
+                  </li>
+                  <li>Clique nos ESP32/sensores para ver a placa com pinos ao vivo.</li>
+               </ol>
+            </div>
+            <p class="warn">⚠️ Negação leva ~2 s e há timeout de 3 s quando a API/rede estão fora (como no firmware).
+            </p>
+            <div class="figs">
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/20_iot.jpg" alt="Sala do rack no modo IoT"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="162.3" y="16.7" width="251.6" height="35.8" rx="6" class="hl" />
+                        <line x1="162.3" y1="28.0" x2="235.2" y2="31.8" class="ar" />
+                        <polygon class="ah" points="257.2,33.0 234.7,41.8 235.7,21.8" />
+                        <rect x="13.3" y="93.6" width="1562.2" height="895.3" rx="6" class="hl big" />
+                     </svg><span class="bd" style="left:10.15%;top:2.80%">1</span><span class="bd"
+                        style="left:3.03%;top:12.96%">2</span></div>
+                  <figcaption><b>Sala do rack no modo IoT</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Alternar entre Infraestrutura e IoT / Logs</li>
+                        <li><span class="bd s">2</span>Sala com pessoas e leitores</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/21_esp32.jpg" alt="Placa ESP32 da porta"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="242.2" y="164.4" width="1311.1" height="844.4" rx="6" class="hl big" />
+                     </svg><span class="bd" style="left:17.34%;top:20.04%">1</span></div>
+                  <figcaption><b>Placa ESP32 da porta</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Esquema com pinos, serial e MQTT</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/22_sensor.jpg" alt="Sensor PIR"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="384.4" y="251.1" width="977.8" height="622.2" rx="6" class="hl" />
+                        <line x1="384.4" y1="251.1" x2="446.0" y2="290.3" class="ar" />
+                        <polygon class="ah" points="464.6,302.1 440.7,298.7 451.4,281.9" />
+                     </svg><span class="bd" style="left:24.03%;top:25.11%">1</span></div>
+                  <figcaption><b>Sensor PIR</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Sensor e zona de detecção</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+               <figure class="fig">
+                  <div class="shot"><img loading="lazy" src="img/24_router.jpg" alt="Roteador IoT"><svg
+                        viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                        <rect x="393.3" y="226.7" width="911.1" height="622.2" rx="6" class="hl" />
+                        <line x1="393.3" y1="226.7" x2="453.6" y2="267.8" class="ar" />
+                        <polygon class="ah" points="471.8,280.2 448.0,276.1 459.3,259.6" />
+                     </svg><span class="bd" style="left:24.58%;top:22.67%">1</span></div>
+                  <figcaption><b>Roteador IoT</b>
+                     <ol class="lg">
+                        <li><span class="bd s">1</span>Status, Wi-Fi e DHCP do roteador</li>
+                     </ol>
+                  </figcaption>
+               </figure>
+            </div>
+            <div class="next end">🏁 fim da trilha</div>
+         </div>
+      </section>
+      <h2 class="sec">Cenários IoT (menu IoT ▸ Cenários)</h2>
+      <div class="panel scroll">
+         <table>
+            <thead>
+               <tr>
+                  <th>ID</th>
+                  <th>O que acontece</th>
+                  <th>Resultado esperado</th>
+               </tr>
+            </thead>
+            <tbody>
+               <tr>
+                  <td><b>C01</b></td>
+                  <td>Cartão autorizado na porta</td>
+                  <td>Permitido</td>
+               </tr>
+               <tr>
+                  <td><b>C02</b></td>
+                  <td>Cartão desconhecido</td>
+                  <td>Negado</td>
+               </tr>
+               <tr>
+                  <td><b>C03</b></td>
+                  <td>Sem permissão de sala</td>
+                  <td>Negado</td>
+               </tr>
+               <tr>
+                  <td><b>C04</b></td>
+                  <td>Saída com cartão e botão</td>
+                  <td>Sai da sala</td>
+               </tr>
+               <tr>
+                  <td><b>C05</b></td>
+                  <td>Botão sem cartão</td>
+                  <td>Só botão</td>
+               </tr>
+               <tr>
+                  <td><b>C06</b></td>
+                  <td>Cartão autorizado no rack</td>
+                  <td>Permitido</td>
+               </tr>
+               <tr>
+                  <td><b>C07</b></td>
+                  <td>Rack sem entrar na sala</td>
+                  <td>Negado</td>
+               </tr>
+               <tr>
+                  <td><b>C08</b></td>
+                  <td>Sem permissão de rack</td>
+                  <td>Negado</td>
+               </tr>
+               <tr>
+                  <td><b>C09</b></td>
+                  <td>Sair com rack aberto</td>
+                  <td>Saída negada</td>
+               </tr>
+               <tr>
+                  <td><b>C10</b></td>
+                  <td>PIR sem cartão 5 s</td>
+                  <td>Alerta</td>
+               </tr>
+               <tr>
+                  <td><b>C11</b></td>
+                  <td>PIR sem cartão > 30 s</td>
+                  <td>Crítico</td>
+               </tr>
+               <tr>
+                  <td><b>C12</b></td>
+                  <td>Temperatura > 32 °C</td>
+                  <td>Alerta clima</td>
+               </tr>
+               <tr>
+                  <td><b>C13</b></td>
+                  <td>Broker/API parados</td>
+                  <td>Timeout</td>
+               </tr>
+               <tr>
+                  <td><b>C14</b></td>
+                  <td>Evento gravado na nuvem</td>
+                  <td>OK</td>
+               </tr>
+               <tr>
+                  <td><b>C15</b></td>
+                  <td>Túnel Aws derrubado</td>
+                  <td>Timeout/negado</td>
+               </tr>
+            </tbody>
+         </table>
+      </div>
+      <h2 class="sec">Roteiro de apresentação (≈ 10 min)</h2>
+      <div class="panel">
+         <ol class="chk">
+            <li><b>Cidade</b> (1 min): mostre os 3 túneis ativos; clique na Matriz.</li>
+            <li><b>Andares</b> (1 min): 3º andar → sala do rack → vista frontal; corte o tronco Gi1/0/24 e restaure.
+            </li>
+            <li><b>PC T.I × colaborador</b> (2 min): ping, <code>\\servidor\TI</code> negado, prompt bloqueado pela GPO.
+            </li>
+            <li><b>Firewall</b> (2 min): desative M04 e mostre a internet caindo; reative.</li>
+            <li><b>Inspetor OSI</b> (1 min): ping COLAB → AD salto a salto.</li>
+            <li><b>Laboratório</b> (1 min): derrube a VPN e mostre o caminho pela AWS.</li>
+            <li><b>IoT</b> (2 min): cenários C01, C02 e C11; abra o site no TI-ADMIN e mostre a ocorrência.</li>
+         </ol>
+      </div>
+      <h2 class="sec">Antes de apresentar</h2>
+      <div class="two">
+         <div class="panel">
+            <h3 style="margin-top:0">Checklist</h3>
+            <ul class="chk">
+               <li>☐ Simulação ▸ <b>Reiniciar toda a simulação</b> (estado limpo)</li>
+               <li>☐ Chip no topo: <b>Túneis 3/3</b></li>
+               <li>☐ Logar no site uma vez no TI-ADMIN (o primeiro acesso é o mais lento)</li>
+               <li>☐ Velocidade 1× (câmera lenta para o Inspetor OSI)</li>
+               <li>☐ Tela cheia (Simulação ▸ Tela cheia), janela ≥ 1440×900</li>
+            </ul>
+         </div>
+         <div class="panel">
+            <h3 style="margin-top:0">Senhas de demonstração</h3>
+            <p style="margin:.2em 0">Senha única <code>Elo5@Senai2026</code> — AD (pacheco, marchetti, ana.lima…), SSH,
+               <code>enable</code> do switch e site (<code>marchetti@elo5system.local</code>, admin).
+            </p>
+            <p style="margin:.2em 0">FortiGate: <code>admin</code> / <code>elo5</code> · Debian: <code>elo5</code> ·
+               ESXi: <code>root</code>.</p>
+         </div>
+         <div class="panel">
+            <h3 style="margin-top:0">Se algo der errado</h3>
+            <ul class="chk">
+               <li>Tela “sem resposta”: aguarde 5 s e confira os túneis.</li>
+               <li>Laboratório ▸ <b>Desfazer todos os cenários</b>.</li>
+               <li>Servidor religado: espere ~10 s.</li>
+               <li>Último recurso: Simulação ▸ <b>Reiniciar</b>.</li>
+            </ul>
+         </div>
+         <div class="panel">
+            <h3 style="margin-top:0">Limites conhecidos</h3>
+            <ul class="chk">
+               <li>Câmera ao vivo é uma simulação: mostra quem entra, sai e o alarme de “sem cartão” (carona).</li>
+               <li><code>reload</code> do switch não desfaz mudanças não salvas.</li>
+               <li>Itens definidos sem fonte estão listados nas notas de entrega.</li>
+            </ul>
+         </div>
+      </div>
+   </div>
+</body>
+
+</html>
