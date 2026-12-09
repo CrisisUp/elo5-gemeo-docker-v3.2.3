@@ -1,3 +1,19 @@
+# Controle de versão e documentação
 .git
-*.md
-scripts
+.github
+.gitignore
+README.md
+LICENSE
+
+# Scripts de host e backup offline
+scripts/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Arquivos de sistema e editores
+.DS_Store
+.vscode
+.idea
+*.log

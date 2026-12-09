@@ -1,0 +1,23 @@
+# macOS / Sistema
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Variáveis de ambiente e segredos locais
+.env
+.env.*
+!.env.example
+
+# Artefatos de backup offline e imagens exportadas
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+backup-offline/
+offline-bundle/
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.swp
